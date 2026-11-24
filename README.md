@@ -1,20 +1,67 @@
-# Proyecto Final – Ingeniería de Software
+# LexBellaDoc – Sistema de redacción y revisión de Demand Letters
 
-> **Nombre del proyecto:** _Por definir_
-> **Cliente:** _Por definir_
+Proyecto final de **Ingeniería de Software**.
+**Cliente real:** Carbon Law Group y Lex Bellator (firma de abogados).
+**Desarrolladora:** Alexia Jazmín Soto Ochoa.
 
-## Descripción
-_Pendiente: breve descripción del problema del cliente y de la solución propuesta._
+## Problema
+
+Hoy, cada Demand Letter requiere unos nueve pasos manuales en los que la redactora copia información entre Clio Grow, un proyecto de Claude, Lexis+ AI (Protégé) y ChatGPT, y repite el ciclo de revisión tres o más veces por carta.
+
+## Propuesta
+
+LexBellaDoc es una aplicación web que concentra el proceso en un solo lugar: el expediente se crea y los documentos se cargan una vez, la IA genera el primer borrador con las instrucciones de la firma, cada ronda de retroalimentación se convierte automáticamente en un borrador revisado (sin ChatGPT), cada versión se conserva, la abogada supervisora aprueba o devuelve dentro del sistema y la carta aprobada se exporta a Word. La revisión humana se mantiene en cada etapa.
 
 ## Equipo y roles
 
-| Integrante | Rol | Responsabilidades principales |
+El proyecto lo desarrolla una sola persona, que cubre los cinco roles:
+
+| Rol | Responsable | Responsabilidades |
 |---|---|---|
-| _Nombre_ | Analista | Levantamiento y especificación de requerimientos (SRS) |
-| _Nombre_ | Arquitecto | Diagramas UML y diseño de la arquitectura |
-| _Nombre_ | Desarrollador | Implementación del código fuente (`src/`) |
-| _Nombre_ | Estimación | Estimación de esfuerzo, costo y tiempo |
-| _Nombre_ | Administrador | Gestión del proyecto, Gantt y seguimiento de dailies |
+| Analista | Alexia Jazmín Soto Ochoa | Entrevistas con la firma, SRS IEEE 830, TDCU, prueba de usabilidad |
+| Arquitecto | Alexia Jazmín Soto Ochoa | Arquitectura y diagramas UML en draw.io |
+| Desarrollador | Alexia Jazmín Soto Ochoa | Implementación por iteraciones, pruebas y despliegue |
+| Estimación | Alexia Jazmín Soto Ochoa | Estimación COCOMO (modo orgánico) |
+| Administrador | Alexia Jazmín Soto Ochoa | Gantt, repositorio, dailies y seguimiento |
+
+## Entregables
+
+| # | Entregable | Ubicación |
+|---|---|---|
+| 1 | Especificación de requerimientos de software (IEEE 830): 13 RF y 6 RNF | [docs/SRS](docs/SRS) |
+| 2 | Arquitectura: tabla de RF, TDCU (una por RF), casos de uso, secuencia, comunicación, clases, estados, actividades, nodos y componentes | [docs/arquitectura](docs/arquitectura), [diagramas](diagramas) |
+| 3 | Gestión de proyecto (Gantt) | [docs/administracion](docs/administracion) |
+| 4 | Estimación (COCOMO orgánico) | [docs/estimacion](docs/estimacion) |
+| 5 | Repositorio con dailies y responsabilidades por integrante | [docs/administracion](docs/administracion) |
+
+## Casos de uso y diagramas
+
+Cada requerimiento funcional tiene su caso de uso, su TDCU en el SRS y un archivo draw.io con siete diagramas (secuencia, comunicación, clases, estados, actividades, componentes y despliegue).
+
+| RF | CU | Caso de uso | Diagramas |
+|---|---|---|---|
+| RF001 | CU01 | Iniciar sesión | [drawio](docs/arquitectura/drawio/CU01_Iniciar_sesion.drawio) |
+| RF002 | CU02 | Crear un expediente de demand letter | [drawio](docs/arquitectura/drawio/CU02_Crear_un_expediente_de_demand_letter.drawio) |
+| RF003 | CU03 | Cargar documentos y notas del caso | [drawio](docs/arquitectura/drawio/CU03_Cargar_documentos_y_notas_del_caso.drawio) |
+| RF004 | CU04 | Listar expedientes | [drawio](docs/arquitectura/drawio/CU04_Listar_expedientes.drawio) |
+| RF005 | CU05 | Generar el primer borrador | [drawio](docs/arquitectura/drawio/CU05_Generar_el_primer_borrador.drawio) |
+| RF006 | CU06 | Registrar retroalimentación sobre un borrador | [drawio](docs/arquitectura/drawio/CU06_Registrar_retroalimentacion_sobre_un_borrador.drawio) |
+| RF007 | CU07 | Generar un borrador revisado a partir de la retroalimentación | [drawio](docs/arquitectura/drawio/CU07_Generar_un_borrador_revisado_a_partir_de_la_retroalimentacion.drawio) |
+| RF008 | CU08 | Editar un borrador manualmente | [drawio](docs/arquitectura/drawio/CU08_Editar_un_borrador_manualmente.drawio) |
+| RF009 | CU09 | Comparar versiones del borrador | [drawio](docs/arquitectura/drawio/CU09_Comparar_versiones_del_borrador.drawio) |
+| RF010 | CU10 | Enviar un borrador a revisión | [drawio](docs/arquitectura/drawio/CU10_Enviar_un_borrador_a_revision.drawio) |
+| RF011 | CU11 | Aprobar o devolver un borrador | [drawio](docs/arquitectura/drawio/CU11_Aprobar_o_devolver_un_borrador.drawio) |
+| RF012 | CU12 | Exportar la carta aprobada en DOCX | [drawio](docs/arquitectura/drawio/CU12_Exportar_la_carta_aprobada_en_DOCX.drawio) |
+| RF013 | CU13 | Administrar las instrucciones de redacción | [drawio](docs/arquitectura/drawio/CU13_Administrar_las_instrucciones_de_redaccion.drawio) |
+
+## Resumen de la estimación
+
+COCOMO básico, modo orgánico, con 3.30 KLOC estimadas:
+
+- **Esfuerzo:** 8.41 personas-mes
+- **Duración nominal:** 5.61 meses
+- **Personal promedio:** 1.50 personas
+- **Duración con una sola desarrolladora:** unos 8.4 meses (26 de octubre de 2026 a 9 de julio de 2027, según el Gantt)
 
 ## Estructura del repositorio
 
@@ -22,29 +69,18 @@ _Pendiente: breve descripción del problema del cliente y de la solución propue
 /project-root
 ├── README.md
 ├── docs/
-│   ├── SRS/               # Especificación de requerimientos (mín. 8 RF + 2 RNF)
+│   ├── SRS/               SRS IEEE 830 en Word
 │   ├── arquitectura/
-│   │   ├── pdf/           # Documento de arquitectura exportado
-│   │   └── drawio/        # Archivos fuente de los diagramas
-│   ├── administracion/    # Gantt, roles y dailies
-│   ├── estimacion/        # Estimación del proyecto
-│   ├── metricas/          # Métricas del proyecto
-│   └── pruebas/           # Plan y evidencias de pruebas
-├── diagramas/
-│   ├── casos_uso.png
-│   ├── secuencia.png
-│   ├── comunicacion.png
-│   ├── clases.png
-│   ├── estados.png
-│   ├── actividades.png
-│   └── despliegue.png
-└── src/                   # Código fuente del proyecto
+│   │   ├── pdf/           Los 95 diagramas en un solo PDF
+│   │   └── drawio/        14 archivos .drawio editables
+│   ├── administracion/    Roles, Gantt y dailies
+│   ├── estimacion/        Estimación COCOMO
+│   ├── metricas/          Métricas del proyecto y de calidad
+│   └── pruebas/           Plan de pruebas
+├── diagramas/             Cada diagrama en PNG, por tipo
+└── src/                   Código fuente (fase de implementación)
 ```
 
-## Entregables
+## Cómo abrir los diagramas
 
-- [ ] 1. Especificación de requerimientos de software (mín. 8 RF + 2 RNF)
-- [ ] 2. Arquitectura: tabla de RF, TDCU, casos de uso, secuencia, comunicación, clases, estados, actividades, nodos y componentes
-- [ ] 3. Gestión de proyecto (Gantt)
-- [ ] 4. Estimación
-- [ ] 5. Repositorio con dailies y responsabilidades por integrante
+Abre cualquier archivo `.drawio` en [app.diagrams.net](https://app.diagrams.net) (Archivo > Abrir desde > Dispositivo) o en la aplicación de escritorio de draw.io. Cada archivo de caso de uso tiene siete páginas, una por diagrama, en las pestañas de la parte inferior.

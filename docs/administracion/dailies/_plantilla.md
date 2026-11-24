@@ -1,12 +1,10 @@
 # Daily – AAAA-MM-DD
 
-**Asistentes:**
+**Integrante:** Alexia Jazmín Soto Ochoa
 
-| Integrante | ¿Qué hice ayer? | ¿Qué haré hoy? | Bloqueos |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| ¿Qué hice desde el último daily? | ¿Qué haré hoy? | Bloqueos |
+|---|---|---|
+| | | |
 
-**Acuerdos:**
--
+**Rol(es) trabajados:**
+**Entregables actualizados:**
