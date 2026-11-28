@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}History · {{ expediente.nombre_cliente }}{% endblock %}
+{% block contenido %}
+<p class="ayuda" style="margin:0"><a href="{{ url_for('expedientes.detalle', expediente_id=expediente.id) }}">{{ expediente.nombre_cliente }}</a></p>
+<h1>Version history</h1>
+<p class="subtitulo">Versions are never overwritten. Compare any two of them.</p>
+
+<div class="tabla-contenedor" style="margin-bottom:1.25rem">
+  <table>
+    <thead><tr><th>Version</th><th>Source</th><th>Author</th><th>Date</th><th>AI model</th></tr></thead>
+    <tbody>
+      {% for v in versiones|reverse %}
+      <tr>
+        <td><a href="{{ url_for('versiones.ver', expediente_id=expediente.id, numero=v.numero) }}">Version {{ v.numero }}</a></td>
+        <td>{{ v.origen.value }}</td><td>{{ v.autor.nombre }}</td><td>{{ v.fecha | fecha }}</td><td>{{ v.modelo_ia or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if segmentos is not none %}
+<form class="panel acciones" method="get">
+  <label for="a" style="margin:0">Compare</label>
+  <select id="a" name="a" style="width:auto">{% for v in versiones %}<option value="{{ v.numero }}" {% if v.numero == a.numero %}selected{% endif %}>Version {{ v.numero }}</option>{% endfor %}</select>
+  <label for="b" style="margin:0">with</label>
+  <select id="b" name="b" style="width:auto">{% for v in versiones %}<option value="{{ v.numero }}" {% if v.numero == b.numero %}selected{% endif %}>Version {{ v.numero }}</option>{% endfor %}</select>
+  <button type="submit" class="secundario">Show differences</button>
+</form>
+<p class="ayuda"><del style="background:var(--quitado)">Removed in version {{ b.numero }}</del> · <ins style="background:var(--agregado);text-decoration:none">Added in version {{ b.numero }}</ins></p>
+<article class="hoja diferencias" aria-label="Differences between version {{ a.numero }} and version {{ b.numero }}">{% for tipo, texto in segmentos %}{% if tipo == 'igual' %}{{ texto }}{% elif tipo == 'quitado' %}<del>{{ texto }}</del>{% else %}<ins>{{ texto }}</ins>{% endif %}{% endfor %}</article>
+{% else %}
+<div class="panel vacio">There's only one version so far. Comparisons appear once there are two.</div>
+{% endif %}
+{% endblock %}

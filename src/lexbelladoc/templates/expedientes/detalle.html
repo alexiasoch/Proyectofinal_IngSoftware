@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% set actual = expediente.version_actual() %}
+{% set es_redactor = current_user.rol == Rol.REDACTOR %}
+{% set editable = expediente.admite_nuevas_versiones() %}
+{% block titulo %}{{ expediente.nombre_cliente }}{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>{{ expediente.nombre_cliente }}</h1>
+    <p class="subtitulo">To {{ expediente.compania }} · Matter {{ expediente.asunto_clio }} ·
+      {% with estado = expediente.estado %}{% include "expedientes/_estado.html" %}{% endwith %}</p>
+  </div>
+  <div class="acciones">
+    {% if expediente.estado == E.APPROVED %}
+      <a class="boton" href="{{ url_for('exportacion.exportar', expediente_id=expediente.id) }}">Export DOCX</a>
+      <form class="en-linea" method="post" action="{{ url_for('expedientes.reabrir', expediente_id=expediente.id) }}" data-confirm="Reopen this letter? It will need a new approval before export.">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="secundario">Reopen for changes</button>
+      </form>
+    {% endif %}
+    {% if expediente.versiones|length > 1 %}
+      <a class="boton secundario" href="{{ url_for('versiones.historial', expediente_id=expediente.id) }}">Version history</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="rejilla">
+  <div>
+    <section class="panel">
+      <h2>Draft</h2>
+      {% if actual %}
+        <p class="meta-version">Version {{ actual.numero }} · {{ actual.origen.value }} · {{ actual.autor.nombre }} · {{ actual.fecha | fecha }}</p>
+        <p>{{ actual.resumen(320) }}</p>
+        <p class="acciones">
+          <a class="boton" href="{{ url_for('versiones.ver', expediente_id=expediente.id, numero=actual.numero) }}">Open version {{ actual.numero }}</a>
+          {% if es_redactor and editable %}
+            <a class="boton secundario" href="{{ url_for('versiones.editar', expediente_id=expediente.id) }}">Edit</a>
+          {% endif %}
+        </p>
+        {% if es_redactor and editable %}
+        <form method="post" action="{{ url_for('revision.enviar', expediente_id=expediente.id) }}" data-confirm="Send version {{ actual.numero }} to the supervisor? You won't be able to change it while it's in review.">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="note">Note for the supervisor (optional)</label>
+          <textarea id="note" name="note" rows="2" style="min-height:4rem"></textarea>
+          <p style="margin-top:.75rem"><button type="submit">Send to review</button></p>
+        </form>
+        {% elif expediente.estado == E.IN_REVIEW %}
+          <p class="ayuda">Version {{ expediente.revision_pendiente().version.numero }} is with the supervisor. New versions are locked until they decide.</p>
+        {% endif %}
+      {% elif es_redactor %}
+        <p>Add the case documents and notes, then generate the first draft from the firm's drafting instructions.</p>
+        <form method="post" action="{{ url_for('expedientes.generar', expediente_id=expediente.id) }}" data-generating>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" {% if not expediente.documentos and not expediente.notas %}disabled{% endif %}>Generate first draft</button>
+        </form>
+      {% else %}
+        <p class="vacio">No draft yet.</p>
+      {% endif %}
+    </section>
+
+    {% if expediente.revisiones %}
+    <section class="panel">
+      <h2>Reviews</h2>
+      <ul class="lista-simple">
+        {% for r in expediente.revisiones|reverse %}
+        <li>
+          <div>
+            Version {{ r.version.numero }} — {% if r.decision %}<strong>{{ r.decision.value }}</strong> by {{ r.supervisor.nombre }}{% else %}waiting for the supervisor{% endif %}
+            {% if r.comentarios %}<p class="ayuda" style="white-space:pre-wrap">{{ r.comentarios }}</p>{% endif %}
+          </div>
+          <span class="ayuda">{{ (r.fecha_resolucion or r.fecha_envio) | fecha }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside>
+    <section class="panel">
+      <h2>Case</h2>
+      <p style="white-space:pre-wrap;margin-top:0">{{ expediente.direccion_compania }}</p>
+      <p style="white-space:pre-wrap">{{ expediente.descripcion }}</p>
+    </section>
+
+    <section class="panel">
+      <h2>Documents</h2>
+      {% if expediente.documentos %}
+      <ul class="lista-simple">
+        {% for d in expediente.documentos %}
+        <li>
+          <span>{{ d.nombre_archivo }} <span class="ayuda">({{ d.tipo.value }}, {{ (d.tamano_bytes / 1024) | round(0) | int }} KB)</span></span>
+          {% if es_redactor and editable %}
+          <form class="en-linea" method="post" action="{{ url_for('expedientes.quitar_documento', expediente_id=expediente.id, documento_id=d.id) }}" data-confirm="Remove {{ d.nombre_archivo }} from this file?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="boton-enlace">Remove</button>
+          </form>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="ayuda">No documents yet.</p>{% endif %}
+      {% if es_redactor and editable %}
+      <form method="post" enctype="multipart/form-data" action="{{ url_for('expedientes.cargar_documentos', expediente_id=expediente.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="documents">Add documents</label>
+        <input type="file" id="documents" name="documents" accept=".pdf,.docx,.txt" multiple>
+        <p class="ayuda">PDF with text, DOCX or TXT, up to 10 MB each. Scanned PDFs can't be read.</p>
+        <p style="margin-top:.6rem"><button type="submit" class="secundario">Upload</button></p>
+      </form>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Notes</h2>
+      {% for n in expediente.notas %}
+        <div class="retro"><p>{{ n.texto }}</p><span class="ayuda">{{ n.autor.nombre }} · {{ n.fecha | fecha }}</span></div>
+      {% else %}<p class="ayuda">No notes yet.</p>{% endfor %}
+      {% if es_redactor and editable %}
+      <form method="post" action="{{ url_for('expedientes.agregar_nota', expediente_id=expediente.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="nota">Add a note</label>
+        <textarea id="nota" name="text" rows="3" style="min-height:5rem" placeholder="Relevant facts from Clio Grow"></textarea>
+        <p style="margin-top:.6rem"><button type="submit" class="secundario">Save note</button></p>
+      </form>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

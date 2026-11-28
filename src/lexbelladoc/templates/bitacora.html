@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Activity log{% endblock %}
+{% block contenido %}
+<h1>Activity log</h1>
+<p class="subtitulo">Who generated, approved, returned and exported each letter. Entries can't be edited or deleted.</p>
+<nav class="filtros" aria-label="Filter by event">
+  <a href="{{ url_for('bitacora.ver') }}" {% if not tipo %}aria-current="true"{% endif %}>All</a>
+  {% for t in tipos %}<a href="{{ url_for('bitacora.ver', type=t.name) }}" {% if tipo == t.name %}aria-current="true"{% endif %}>{{ t.value }}</a>{% endfor %}
+</nav>
+{% if registros %}
+<div class="tabla-contenedor">
+  <table>
+    <thead><tr><th>Date</th><th>Event</th><th>User</th><th>File</th><th>AI model</th><th>Detail</th></tr></thead>
+    <tbody>
+      {% for r in registros %}
+      <tr>
+        <td>{{ r.fecha | fecha }}</td><td>{{ r.tipo_evento.value }}</td><td>{{ r.usuario.nombre if r.usuario else 'System' }}</td>
+        <td>{% if r.expediente %}<a href="{{ url_for('expedientes.detalle', expediente_id=r.expediente.id) }}">{{ r.expediente.nombre_cliente }}</a>{% else %}—{% endif %}</td>
+        <td>{{ r.modelo_ia or '—' }}</td><td>{{ r.detalle }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="ayuda">Showing the latest 300 entries.</p>
+{% else %}<div class="panel vacio">No activity recorded yet.</div>{% endif %}
+{% endblock %}

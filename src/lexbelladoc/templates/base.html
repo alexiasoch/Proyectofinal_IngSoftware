@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}LexBellaDoc{% endblock %} · LexBellaDoc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  {% if current_user.is_authenticated %}
+  <header class="barra">
+    <div class="barra-interior">
+      <a class="marca" href="{{ url_for('expedientes.listar') }}">LexBellaDoc</a>
+      <nav aria-label="Main">
+        <a href="{{ url_for('expedientes.listar') }}" {% if request.blueprint in ('expedientes', 'versiones') %}aria-current="page"{% endif %}>Files</a>
+        {% if current_user.es_supervisor() %}
+          <a href="{{ url_for('revision.pendientes') }}" {% if request.blueprint == 'revision' %}aria-current="page"{% endif %}>Reviews</a>
+          <a href="{{ url_for('instrucciones.administrar') }}" {% if request.blueprint == 'instrucciones' %}aria-current="page"{% endif %}>Drafting instructions</a>
+          <a href="{{ url_for('bitacora.ver') }}" {% if request.blueprint == 'bitacora' %}aria-current="page"{% endif %}>Activity log</a>
+        {% endif %}
+        <span class="usuario">{{ current_user.nombre }} ({{ current_user.rol.value }})</span>
+        <form class="en-linea" method="post" action="{{ url_for('autenticacion.cerrar_sesion') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="boton-enlace">Log out</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+  {% if ia_proveedor == 'simulado' %}
+  <div class="aviso-simulado" role="status">Simulated AI is on: drafts are placeholders and no case data leaves this system.</div>
+  {% endif %}
+  {% endif %}
+
+  <main>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% if mensajes %}
+      <ul class="mensajes" role="status">
+        {% for categoria, mensaje in mensajes %}<li class="{{ categoria }}">{{ mensaje }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <div class="cubierta" id="cubierta" role="alert" aria-live="assertive">
+    <div><div class="indicador"></div><strong>Generating the draft</strong><p class="ayuda">This can take up to two minutes. Keep this page open.</p></div>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
