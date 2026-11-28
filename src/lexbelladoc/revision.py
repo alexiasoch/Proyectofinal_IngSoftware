@@ -1,0 +1,123 @@
+"""Módulo de revisión y aprobación (CU10 y CU11)."""
+from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask_login import current_user, login_required
+
+from . import estados
+from .autenticacion import rol_requerido
+from .bitacora import registrar
+from .datos import (
+    Decision,
+    EstadoExpediente,
+    OrigenRetro,
+    Retroalimentacion,
+    Revision,
+    Rol,
+    TipoEvento,
+    ahora,
+    db,
+)
+from .expedientes import obtener_expediente
+
+bp = Blueprint("revision", __name__)
+
+
+@bp.route("/files/<int:expediente_id>/submit", methods=["POST"])
+@login_required
+@rol_requerido(Rol.REDACTOR)
+def enviar(expediente_id):
+    """CU10: enviar la versión actual al supervisor y bloquear nuevas versiones."""
+    expediente = obtener_expediente(expediente_id)
+    version = expediente.version_actual()
+    if version is None:
+        flash("There is no draft to send yet.", "error")
+        return redirect(url_for("expedientes.detalle", expediente_id=expediente.id))
+    try:
+        estados.aplicar(expediente, "enviar_a_revision")
+    except estados.TransicionInvalida as error:
+        flash(str(error), "error")
+        return redirect(url_for("expedientes.detalle", expediente_id=expediente.id))
+    db.session.add(
+        Revision(
+            expediente=expediente,
+            version=version,
+            nota_redactor=request.form.get("note", "").strip(),
+            enviado_por_id=current_user.id,
+        )
+    )
+    registrar(TipoEvento.ENVIO_REVISION, f"Version {version.numero} sent to review.", expediente)
+    db.session.commit()
+    flash(f"Version {version.numero} sent to review.", "info")
+    return redirect(url_for("expedientes.detalle", expediente_id=expediente.id))
+
+
+@bp.route("/reviews")
+@login_required
+@rol_requerido(Rol.SUPERVISOR)
+def pendientes():
+    revisiones = (
+        Revision.query.filter(Revision.decision.is_(None)).order_by(Revision.fecha_envio).all()
+    )
+    return render_template("revision/lista.html", revisiones=revisiones)
+
+
+def _obtener_revision(revision_id) -> Revision:
+    revision = db.session.get(Revision, revision_id)
+    if revision is None:
+        abort(404)
+    return revision
+
+
+@bp.route("/reviews/<int:revision_id>")
+@login_required
+@rol_requerido(Rol.SUPERVISOR)
+def revisar(revision_id):
+    revision = _obtener_revision(revision_id)
+    return render_template("revision/revisar.html", revision=revision, expediente=revision.expediente)
+
+
+@bp.route("/reviews/<int:revision_id>/decide", methods=["POST"])
+@login_required
+@rol_requerido(Rol.SUPERVISOR)
+def decidir(revision_id):
+    """CU11: aprobar o devolver con comentarios obligatorios (que se guardan como retroalimentación)."""
+    revision = _obtener_revision(revision_id)
+    expediente = revision.expediente
+    decision = request.form.get("decision")
+    comentarios = request.form.get("comments", "").strip()
+
+    if revision.decision is not None or expediente.estado != EstadoExpediente.IN_REVIEW:
+        flash("This review was already resolved.", "error")
+        return redirect(url_for("expedientes.detalle", expediente_id=expediente.id))
+    if decision not in {"approve", "return"}:
+        abort(400)
+    if decision == "return" and not comentarios:
+        flash("Write your comments so the drafter knows what to change.", "error")
+        return render_template(
+            "revision/revisar.html", revision=revision, expediente=expediente, comentarios=comentarios
+        ), 400
+
+    revision.supervisor_id = current_user.id
+    revision.fecha_resolucion = ahora()
+    revision.comentarios = comentarios or None
+    numero = revision.version.numero
+    if decision == "approve":
+        estados.aplicar(expediente, "aprobar")
+        revision.decision = Decision.APROBADA
+        registrar(TipoEvento.APROBACION, f"Version {numero} approved.", expediente)
+        mensaje = f"Version {numero} approved. It can be exported now."
+    else:
+        estados.aplicar(expediente, "devolver")
+        revision.decision = Decision.DEVUELTA
+        db.session.add(
+            Retroalimentacion(
+                version=revision.version,
+                origen=OrigenRetro.SUPERVISOR,
+                texto=comentarios,
+                autor_id=current_user.id,
+            )
+        )
+        registrar(TipoEvento.DEVOLUCION, f"Version {numero} returned with comments.", expediente)
+        mensaje = f"Version {numero} returned to the drafter."
+    db.session.commit()
+    flash(mensaje, "info")
+    return redirect(url_for("revision.pendientes"))

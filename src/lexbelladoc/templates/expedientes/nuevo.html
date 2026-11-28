@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}New file{% endblock %}
+{% block contenido %}
+<h1>New demand letter file</h1>
+<p class="subtitulo">You'll add the case documents and notes on the next screen.</p>
+<form class="panel" method="post" style="max-width:46rem">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="nombre_cliente">Client name</label>
+  <input type="text" id="nombre_cliente" name="nombre_cliente" value="{{ valores.nombre_cliente }}" required>
+  <label for="compania">Recipient company</label>
+  <input type="text" id="compania" name="compania" value="{{ valores.compania }}" required>
+  <label for="direccion_compania">Company address</label>
+  <textarea id="direccion_compania" name="direccion_compania" rows="3" style="min-height:5rem" required>{{ valores.direccion_compania }}</textarea>
+  <label for="asunto_clio">Clio matter number</label>
+  <input type="text" id="asunto_clio" name="asunto_clio" value="{{ valores.asunto_clio }}" required>
+  <label for="descripcion">Case description</label>
+  <textarea id="descripcion" name="descripcion" required>{{ valores.descripcion }}</textarea>
+  <p class="ayuda">A short summary of what happened and what the client wants.</p>
+  <p class="acciones" style="margin-top:1.25rem">
+    <button type="submit">Create file</button>
+    <a class="boton secundario" href="{{ url_for('expedientes.listar') }}">Cancel</a>
+  </p>
+</form>
+{% endblock %}

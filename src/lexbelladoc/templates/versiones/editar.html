@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Edit · {{ expediente.nombre_cliente }}{% endblock %}
+{% block contenido %}
+<p class="ayuda" style="margin:0"><a href="{{ url_for('expedientes.detalle', expediente_id=expediente.id) }}">{{ expediente.nombre_cliente }}</a></p>
+<h1>Edit version {{ version.numero }}</h1>
+<p class="subtitulo">Saving creates version {{ version.numero + 1 }}. Version {{ version.numero }} stays unchanged.</p>
+<form method="post" style="max-width:52rem">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="text" class="ayuda" style="font-weight:400">Letter text. Leave a blank line between paragraphs. Formatting: <code>## </code> section heading, <code>### </code> subsection, <code>**bold**</code>, <code>*italic*</code>, <code>&gt; </code> quotation, <code>- </code> bullet, <code>^ </code> centered line. Notes below <code>=== NOTES FOR THE DRAFTER ===</code> are never exported.</label>
+  <textarea id="text" name="text" class="carta">{{ texto }}</textarea>
+  <p class="acciones" style="margin-top:1rem">
+    <button type="submit">Save as version {{ version.numero + 1 }}</button>
+    <a class="boton secundario" href="{{ url_for('versiones.ver', expediente_id=expediente.id, numero=version.numero) }}">Cancel</a>
+  </p>
+</form>
+{% endblock %}

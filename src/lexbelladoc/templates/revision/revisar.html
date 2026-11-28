@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Review · {{ expediente.nombre_cliente }}{% endblock %}
+{% block contenido %}
+<p class="ayuda" style="margin:0"><a href="{{ url_for('expedientes.detalle', expediente_id=expediente.id) }}">{{ expediente.nombre_cliente }}</a></p>
+<h1>Review version {{ revision.version.numero }}</h1>
+<p class="subtitulo">To {{ expediente.compania }} · Sent by {{ revision.enviado_por.nombre }} · {{ revision.fecha_envio | fecha }}</p>
+
+<div class="rejilla">
+  <article class="hoja carta" aria-label="Letter text">{{ revision.version.texto | carta_html }}</article>
+  <aside>
+    {% set notas = revision.version.texto | notas %}
+    {% if notas %}
+    <section class="panel"><h2>Notes for the drafter</h2><p class="notas-redactora">{{ notas }}</p></section>
+    {% endif %}
+    {% if revision.nota_redactor %}
+    <section class="panel"><h2>Note from the drafter</h2><p style="white-space:pre-wrap;margin:0">{{ revision.nota_redactor }}</p></section>
+    {% endif %}
+    {% if revision.decision is none %}
+    <section class="panel">
+      <h2>Decision</h2>
+      <p class="ayuda" style="margin-top:0">AI-generated text must be checked by an attorney, including every fact and citation. Resolve every [VERIFY ON LEXIS] and [MISSING] placeholder before approving.</p>
+      <form method="post" action="{{ url_for('revision.decidir', revision_id=revision.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="comments">Comments</label>
+        <textarea id="comments" name="comments" placeholder="Required to return the letter">{{ comentarios or '' }}</textarea>
+        <p class="acciones" style="margin-top:.75rem">
+          <button type="submit" name="decision" value="approve">Approve</button>
+          <button type="submit" name="decision" value="return" class="peligro">Return to drafter</button>
+        </p>
+      </form>
+    </section>
+    {% else %}
+    <section class="panel"><p>This review was resolved: <strong>{{ revision.decision.value }}</strong>.</p></section>
+    {% endif %}
+    {% if expediente.versiones|length > 1 %}
+    <p><a href="{{ url_for('versiones.historial', expediente_id=expediente.id, b=revision.version.numero) }}">Compare with earlier versions</a></p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

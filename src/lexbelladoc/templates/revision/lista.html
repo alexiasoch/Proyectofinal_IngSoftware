@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Reviews{% endblock %}
+{% block contenido %}
+<h1>Letters waiting for review</h1>
+<p class="subtitulo">Approve a letter to allow its export, or return it with comments.</p>
+{% if revisiones %}
+<div class="tabla-contenedor">
+  <table>
+    <thead><tr><th>Client</th><th>Recipient company</th><th>Version</th><th>Sent by</th><th>Sent</th></tr></thead>
+    <tbody>
+    {% for r in revisiones %}
+      <tr>
+        <td><a href="{{ url_for('revision.revisar', revision_id=r.id) }}">{{ r.expediente.nombre_cliente }}</a></td>
+        <td>{{ r.expediente.compania }}</td><td>{{ r.version.numero }}</td><td>{{ r.enviado_por.nombre }}</td><td>{{ r.fecha_envio | fecha }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<div class="panel vacio">Nothing is waiting for review.</div>{% endif %}
+{% endblock %}

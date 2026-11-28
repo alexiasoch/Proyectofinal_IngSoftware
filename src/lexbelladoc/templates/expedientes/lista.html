@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Files{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Demand letter files</h1>
+    <p class="subtitulo">Every letter, its current version and where it stands.</p>
+  </div>
+  {% if current_user.rol == Rol.REDACTOR %}
+  <a class="boton" href="{{ url_for('expedientes.crear') }}">New file</a>
+  {% endif %}
+</div>
+
+<nav class="filtros" aria-label="Filter by status">
+  <a href="{{ url_for('expedientes.listar') }}" {% if not filtro %}aria-current="true"{% endif %}>All</a>
+  {% for e in estados %}
+  <a href="{{ url_for('expedientes.listar', status=e.name) }}" {% if filtro == e.name %}aria-current="true"{% endif %}>{{ e.value }} ({{ conteo[e.name] }})</a>
+  {% endfor %}
+</nav>
+
+{% if expedientes %}
+<div class="tabla-contenedor">
+  <table>
+    <thead><tr><th>Client</th><th>Recipient company</th><th>Matter</th><th>Status</th><th>Version</th><th>Last change</th></tr></thead>
+    <tbody>
+    {% for x in expedientes %}
+      <tr>
+        <td><a href="{{ url_for('expedientes.detalle', expediente_id=x.id) }}">{{ x.nombre_cliente }}</a></td>
+        <td>{{ x.compania }}</td>
+        <td>{{ x.asunto_clio }}</td>
+        <td>{% with estado = x.estado %}{% include "expedientes/_estado.html" %}{% endwith %}</td>
+        <td>{% if x.version_actual() %}{{ x.version_actual().numero }}{% else %}—{% endif %}</td>
+        <td>{{ x.fecha_ultimo_cambio | fecha }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="panel vacio">
+  {% if filtro %}No files are {{ estados[filtro].value | lower }} right now.
+  {% elif current_user.rol == Rol.REDACTOR %}No files yet. Create one to start a demand letter.
+  {% else %}No files yet. Drafters create them.{% endif %}
+</div>
+{% endif %}
+{% endblock %}
