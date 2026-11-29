@@ -44,10 +44,10 @@ def create_app(config_extra: dict | None = None) -> Flask:
     db.init_app(app)
     csrf.init_app(app)
 
-    from . import autenticacion, bitacora, expedientes, exportacion, instrucciones, revision, versiones
+    from . import armado, autenticacion, bitacora, expedientes, exportacion, instrucciones, revision, versiones
 
     autenticacion.login_manager.init_app(app)
-    for modulo in (autenticacion, expedientes, versiones, revision, exportacion, instrucciones, bitacora):
+    for modulo in (autenticacion, expedientes, armado, versiones, revision, exportacion, instrucciones, bitacora):
         app.register_blueprint(modulo.bp)
 
     @app.context_processor

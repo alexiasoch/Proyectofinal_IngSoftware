@@ -10,7 +10,7 @@ Hoy, cada Demand Letter requiere unos nueve pasos manuales en los que la redacto
 
 ## Propuesta
 
-LexBellaDoc es una aplicación web que concentra el proceso en un solo lugar: el expediente se crea y los documentos se cargan una vez, la IA genera el primer borrador con las instrucciones de la firma, cada ronda de retroalimentación se convierte automáticamente en un borrador revisado (sin ChatGPT), cada versión se conserva, la abogada supervisora aprueba o devuelve dentro del sistema y la carta aprobada se exporta a Word. La revisión humana se mantiene en cada etapa.
+LexBellaDoc es una aplicación web que concentra el proceso en un solo lugar: el expediente se crea y los documentos se cargan una vez, la IA genera el primer borrador con las instrucciones de la firma, cada ronda de retroalimentación se convierte automáticamente en un borrador revisado (sin ChatGPT), cada versión se conserva, la abogada supervisora aprueba o devuelve dentro del sistema y la carta aprobada se exporta a Word. La revisión humana se mantiene en cada etapa. En la primera entrega (versión 0.2) el primer borrador se arma con la biblioteca de bloques de la firma (solo California), sin IA, y el ciclo de retroalimentación queda para una entrega posterior.
 
 ## Equipo y roles
 

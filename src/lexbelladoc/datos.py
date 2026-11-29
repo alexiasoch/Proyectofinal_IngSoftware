@@ -47,6 +47,7 @@ class OrigenVersion(enum.Enum):
     GENERACION_IA = "AI first draft"
     REVISION_RETRO = "AI revision"
     EDICION_MANUAL = "Manual edit"
+    ARMADO_PLANTILLA = "Template draft"
 
 
 class OrigenRetro(enum.Enum):
@@ -80,6 +81,7 @@ class TipoEvento(enum.Enum):
     EDICION_MANUAL = "Manual edit"
     ENVIO_REVISION = "Sent to review"
     REAPERTURA = "Reopened"
+    ARMADO_BORRADOR = "Template draft"
 
 
 # ---------------------------------------------------------------------- Entidades
