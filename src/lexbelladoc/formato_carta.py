@@ -39,6 +39,22 @@ def separar_notas(texto: str):
     return texto.strip(), ""
 
 
+_PLACEHOLDER = re.compile(r"\[\s*(VERIFY ON LEXIS|MISSING)", re.IGNORECASE)
+
+
+def contar_placeholders(texto: str) -> dict[str, int]:
+    """Cuenta los placeholders sin resolver en el cuerpo de la carta (B-023, CU11).
+
+    Solo revisa la carta: las notas para el redactor mencionan los placeholders
+    a propósito y no se exportan. No distingue mayúsculas de minúsculas.
+    """
+    carta, _ = separar_notas(texto)
+    conteo = {"VERIFY ON LEXIS": 0, "MISSING": 0}
+    for coincidencia in _PLACEHOLDER.finditer(carta):
+        conteo[coincidencia.group(1).upper()] += 1
+    return conteo
+
+
 def bloques(texto: str) -> list[Bloque]:
     resultado = []
     for crudo in re.split(r"\n\s*\n", texto.replace("\r\n", "\n").strip()):

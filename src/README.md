@@ -17,3 +17,9 @@ src/
 ├── datos/                  Modelos SQLAlchemy y acceso a datos
 └── templates/              Interfaz web (Jinja2)
 ```
+
+## Reglas de revisión (CU11)
+
+- **Bloqueo por placeholders (B-023):** el Supervisor no puede aprobar una carta si la versión enviada conserva algún placeholder `[VERIFY ON LEXIS` o `[MISSING` (sin distinguir mayúsculas). Solo se revisa el texto de la carta; la sección `=== NOTES FOR THE DRAFTER ===` se ignora.
+- La pantalla de revisión muestra cuántos placeholders quedan y deshabilita **Approve**. El servidor también rechaza la aprobación (HTTP 400) con un mensaje que indica cuántos faltan.
+- **Return to drafter** sigue disponible: el redactor resuelve los placeholders, edita la carta (CU08) y envía una versión nueva (CU10).
