@@ -18,13 +18,18 @@
     {% if revision.decision is none %}
     <section class="panel">
       <h2>Decision</h2>
-      <p class="ayuda" style="margin-top:0">AI-generated text must be checked by an attorney, including every fact and citation. Resolve every [VERIFY ON LEXIS] and [MISSING] placeholder before approving.</p>
+      <p class="ayuda" style="margin-top:0">AI-generated text must be checked by an attorney, including every fact and citation. A letter with any [VERIFY ON LEXIS] or [MISSING] placeholder can’t be approved.</p>
+      {% if total_placeholders %}
+      <ul class="mensajes"><li class="error"><strong>{{ total_placeholders }} unresolved placeholder{{ '' if total_placeholders == 1 else 's' }}</strong>
+        ({% for tipo, n in placeholders.items() if n %}{{ n }} [{{ tipo }}]{{ ', ' if not loop.last }}{% endfor %}).
+        Approve is disabled. Return the letter so the drafter can resolve them and send a new version.</li></ul>
+      {% endif %}
       <form method="post" action="{{ url_for('revision.decidir', revision_id=revision.id) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label for="comments">Comments</label>
         <textarea id="comments" name="comments" placeholder="Required to return the letter">{{ comentarios or '' }}</textarea>
         <p class="acciones" style="margin-top:.75rem">
-          <button type="submit" name="decision" value="approve">Approve</button>
+          <button type="submit" name="decision" value="approve"{% if total_placeholders %} disabled title="Resolve every placeholder first"{% endif %}>Approve</button>
           <button type="submit" name="decision" value="return" class="peligro">Return to drafter</button>
         </p>
       </form>

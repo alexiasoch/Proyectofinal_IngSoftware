@@ -17,8 +17,33 @@ from .datos import (
     db,
 )
 from .expedientes import obtener_expediente
+from .formato_carta import contar_placeholders
 
 bp = Blueprint("revision", __name__)
+
+
+def _mensaje_placeholders(placeholders: dict[str, int]) -> str:
+    """Mensaje de error de B-023: cuántos placeholders faltan y cómo resolverlos."""
+    total = sum(placeholders.values())
+    detalle = ", ".join(f"{n} [{tipo}]" for tipo, n in placeholders.items() if n)
+    plural = "placeholder" if total == 1 else "placeholders"
+    return (
+        f"This letter still has {total} unresolved {plural} ({detalle}), so it can’t be approved. "
+        "Return it to the drafter with comments; the drafter must resolve them, edit the letter, "
+        "and send a new version."
+    )
+
+
+def _pantalla_revision(revision, codigo=200, **extra):
+    placeholders = contar_placeholders(revision.version.texto)
+    return render_template(
+        "revision/revisar.html",
+        revision=revision,
+        expediente=revision.expediente,
+        placeholders=placeholders,
+        total_placeholders=sum(placeholders.values()),
+        **extra,
+    ), codigo
 
 
 @bp.route("/files/<int:expediente_id>/submit", methods=["POST"])
@@ -71,8 +96,7 @@ def _obtener_revision(revision_id) -> Revision:
 @login_required
 @rol_requerido(Rol.SUPERVISOR)
 def revisar(revision_id):
-    revision = _obtener_revision(revision_id)
-    return render_template("revision/revisar.html", revision=revision, expediente=revision.expediente)
+    return _pantalla_revision(_obtener_revision(revision_id))
 
 
 @bp.route("/reviews/<int:revision_id>/decide", methods=["POST"])
@@ -92,9 +116,13 @@ def decidir(revision_id):
         abort(400)
     if decision == "return" and not comentarios:
         flash("Write your comments so the drafter knows what to change.", "error")
-        return render_template(
-            "revision/revisar.html", revision=revision, expediente=expediente, comentarios=comentarios
-        ), 400
+        return _pantalla_revision(revision, 400, comentarios=comentarios)
+    # B-023: el servidor rechaza la aprobación aunque la interfaz deshabilite el botón.
+    if decision == "approve":
+        placeholders = contar_placeholders(revision.version.texto)
+        if sum(placeholders.values()):
+            flash(_mensaje_placeholders(placeholders), "error")
+            return _pantalla_revision(revision, 400, comentarios=comentarios)
 
     revision.supervisor_id = current_user.id
     revision.fecha_resolucion = ahora()
