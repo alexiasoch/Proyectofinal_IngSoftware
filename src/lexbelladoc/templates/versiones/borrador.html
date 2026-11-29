@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% set es_redactor = current_user.rol == Rol.REDACTOR %}
-{% set puede_retro = es_redactor and es_actual and expediente.admite_nuevas_versiones() %}
-{% set pendientes = version.retroalimentacion_pendiente() %}
+{% set puede_editar = es_redactor and es_actual and expediente.admite_nuevas_versiones() %}
 {% block titulo %}Version {{ version.numero }} · {{ expediente.nombre_cliente }}{% endblock %}
 {% block contenido %}
 <div class="encabezado">
@@ -14,7 +13,7 @@
     {% if version.numero > 1 %}<a class="boton secundario" href="{{ url_for('versiones.ver', expediente_id=expediente.id, numero=version.numero - 1) }}">Previous</a>{% endif %}
     {% if not es_actual %}<a class="boton secundario" href="{{ url_for('versiones.ver', expediente_id=expediente.id, numero=version.numero + 1) }}">Next</a>{% endif %}
     {% if expediente.versiones|length > 1 %}<a class="boton secundario" href="{{ url_for('versiones.historial', expediente_id=expediente.id, b=version.numero) }}">Compare</a>{% endif %}
-    {% if puede_retro %}<a class="boton secundario" href="{{ url_for('versiones.editar', expediente_id=expediente.id) }}">Edit</a>{% endif %}
+    {% if puede_editar %}<a class="boton secundario" href="{{ url_for('versiones.editar', expediente_id=expediente.id) }}">Edit</a>{% endif %}
   </div>
 </div>
 
@@ -30,35 +29,6 @@
       <p class="notas-redactora">{{ notas }}</p>
     </section>
     {% endif %}
-    {% if puede_retro %}
-    <section class="panel">
-      <h2>Add feedback</h2>
-      <form method="post" action="{{ url_for('versiones.registrar_retroalimentacion', expediente_id=expediente.id, numero=version.numero) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="source">Source</label>
-        <select id="source" name="source">
-          {% for o in origenes %}<option value="{{ o.name }}">{{ o.value }}</option>{% endfor %}
-        </select>
-        <label for="text">Feedback</label>
-        <textarea id="text" name="text" required placeholder="Paste the Lexis+ AI review or write your comments"></textarea>
-        <p class="acciones" style="margin-top:.75rem">
-          <button type="submit" name="action" value="generate" data-generating>Generate revised draft</button>
-          <button type="submit" name="action" value="save" class="secundario">Save only</button>
-        </p>
-        <p class="ayuda">The revised draft becomes version {{ version.numero + 1 }}. This version stays as it is.</p>
-      </form>
-    </section>
-    {% if pendientes %}
-    <section class="panel">
-      <h2>Pending feedback ({{ pendientes|length }})</h2>
-      <p class="ayuda" style="margin-top:0">Saved but not applied yet.</p>
-      <form method="post" action="{{ url_for('versiones.generar_revisado', expediente_id=expediente.id) }}" data-generating>
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Apply pending feedback</button>
-      </form>
-    </section>
-    {% endif %}
-    {% endif %}
 
     <section class="panel">
       <h2>Feedback on this version</h2>
@@ -69,15 +39,6 @@
         </div>
       {% else %}<p class="ayuda">No feedback on this version.</p>{% endfor %}
     </section>
-
-    {% if version.instrucciones_revision %}
-    <section class="panel">
-      <details>
-        <summary>Revision instructions sent to the AI</summary>
-        <p class="ayuda" style="white-space:pre-wrap">{{ version.instrucciones_revision }}</p>
-      </details>
-    </section>
-    {% endif %}
   </aside>
 </div>
 {% endblock %}
