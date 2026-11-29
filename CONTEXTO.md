@@ -43,13 +43,13 @@ Roles: Redactor y Supervisor. Cuentas de prueba: `drafter@lexbelladoc.test` y `s
 2. Pedir al abogado que revise la biblioteca de bloques y confirme las autoridades en Lexis.
 3. Preparar el guion de demostración.
 
-Aplazado a propósito: IA real, ciclo de retroalimentación (B-031), Arizona y Texas, más reclamos en la biblioteca, datos de intake, etiquetas en cartas de ejemplo y migraciones.
+Aplazado a propósito: IA real, ciclo de retroalimentación (B-031), Arizona y Texas, más reclamos en la biblioteca (faltan crédito fiscal, cargo oculto del dealer fee y gravamen inexigible), datos de intake, etiquetas en cartas de ejemplo y migraciones.
 
 ## Cómo trabajamos
 
 - Primero un plan sin código; después la prueba; después la implementación. Cambios pequeños y una rama por cambio (`b-027-nombre-corto`).
 - Después de cambiar código: `python -m pytest -q` y muestra el resultado.
-- Los commits empiezan con el ID de la bitácora (B-033 es el armador de bloques; el siguiente identificador libre es **B-035**).
+- Los commits empiezan con el ID de la bitácora (B-033 es el armador de bloques; B-035 agregó los reclamos de permisos y garantía; el siguiente identificador libre es **B-036**).
 - La bitácora de cambios vive en un documento aparte de Alexia. Al terminar cada cambio, entrega un resumen: qué cambió, por qué y qué documentos habrá que actualizar (SRS, diagramas, plan de pruebas, COCOMO, Gantt).
 - No modifiques `docs/` ni `diagramas/`: se actualizan al final, a partir de la bitácora.
 - Datos ficticios únicamente. Nunca leas ni muestres `.env`.
