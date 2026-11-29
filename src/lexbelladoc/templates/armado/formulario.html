@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Build first draft · {{ expediente.nombre_cliente }}{% endblock %}
+{% block contenido %}
+<p class="ayuda" style="margin:0"><a href="{{ url_for('expedientes.detalle', expediente_id=expediente.id) }}">{{ expediente.nombre_cliente }}</a></p>
+<h1>Build the first draft</h1>
+<p class="subtitulo">The letter is assembled from the firm's own letter library. The facts come from the case notes; anything that depends on the case is left as a marker for you to complete.</p>
+
+<form class="panel" method="post" style="max-width:52rem">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <h2>1. Jurisdiction</h2>
+  <label style="font-weight:400"><input type="checkbox" name="confirma_ca" value="on" required {% if valores.get('confirma_ca') %}checked{% endif %}> Client's property is in California. <span class="ayuda">The library covers California law only; Arizona and Texas letters need different statutes.</span></label>
+
+  <h2 style="margin-top:1.5rem">2. Who is the letter addressed to?</h2>
+  {% for clave, t in tipos.items() %}
+  <label style="font-weight:400;margin:.4rem 0"><input type="radio" name="tipo" value="{{ clave }}" {% if tipo == clave %}checked{% endif %} required> <strong>{{ t.nombre }}</strong> <span class="ayuda">— to {{ expediente.compania }}</span></label>
+  {% endfor %}
+
+  <h2 style="margin-top:1.5rem">3. Which claims apply?</h2>
+  {% for clave, t in tipos.items() %}
+  <fieldset id="reclamos-{{ clave }}" style="border:0;padding:0;margin:0" {% if tipo != clave %}hidden disabled{% endif %}>
+    {% for r in t.reclamos %}
+    <label style="font-weight:400;margin:.35rem 0"><input type="checkbox" name="reclamos" value="{{ r.clave }}" {% if r.clave in premarcados[clave] %}checked{% endif %}> {{ r.titulo }}</label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+  <p class="ayuda" id="elige-tipo" {% if tipo %}hidden{% endif %}>Choose who the letter is addressed to to see the claims.</p>
+
+  <h2 style="margin-top:1.5rem">4. Details for the heading</h2>
+  <p class="ayuda" style="margin-top:0">Optional. Anything you leave empty appears as a [MISSING] marker in the letter.</p>
+  <label for="fecha_envio">Mailing date</label>
+  <input type="date" id="fecha_envio" name="fecha_envio" value="{{ valores.get('fecha_envio') or hoy }}">
+  <p class="ayuda">The response deadline is 14 calendar days after this date.</p>
+  <label for="contrato">Type of contract</label>
+  <input type="text" id="contrato" name="contrato" value="{{ valores.get('contrato', '') }}" placeholder="e.g. solar loan, solar lease, purchase agreement">
+  <label for="vendedor">Seller or installer name <span class="ayuda">(letters to a lender)</span></label>
+  <input type="text" id="vendedor" name="vendedor" value="{{ valores.get('vendedor', '') }}">
+  <label for="correo">Recipient email</label>
+  <input type="text" id="correo" name="correo" value="{{ valores.get('correo', '') }}">
+  <label for="propiedad">Client's property address</label>
+  <input type="text" id="propiedad" name="propiedad" value="{{ valores.get('propiedad', '') }}">
+  <label for="fecha_contrato">Contract date</label>
+  <input type="text" id="fecha_contrato" name="fecha_contrato" value="{{ valores.get('fecha_contrato', '') }}">
+  <label for="precio">Contract price or monthly payment</label>
+  <input type="text" id="precio" name="precio" value="{{ valores.get('precio', '') }}">
+  <label for="tamano">System size</label>
+  <input type="text" id="tamano" name="tamano" value="{{ valores.get('tamano', '') }}">
+
+  <p class="acciones" style="margin-top:1.5rem">
+    <button type="submit">Build first draft</button>
+    <a class="boton secundario" href="{{ url_for('expedientes.detalle', expediente_id=expediente.id) }}">Cancel</a>
+  </p>
+</form>
+<script>
+  document.querySelectorAll('input[name="tipo"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      document.querySelectorAll('fieldset[id^="reclamos-"]').forEach(function (grupo) {
+        const activo = grupo.id === 'reclamos-' + radio.value;
+        grupo.hidden = !activo; grupo.disabled = !activo;
+      });
+      document.getElementById('elige-tipo').hidden = true;
+    });
+  });
+</script>
+{% endblock %}

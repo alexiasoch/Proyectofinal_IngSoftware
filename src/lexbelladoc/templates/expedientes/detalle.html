@@ -48,11 +48,9 @@
           <p class="ayuda">Version {{ expediente.revision_pendiente().version.numero }} is with the supervisor. New versions are locked until they decide.</p>
         {% endif %}
       {% elif es_redactor %}
-        <p>Add the case documents and notes, then generate the first draft from the firm's drafting instructions.</p>
-        <form method="post" action="{{ url_for('expedientes.generar', expediente_id=expediente.id) }}" data-generating>
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit" {% if not expediente.documentos and not expediente.notas %}disabled{% endif %}>Generate first draft</button>
-        </form>
+        <p>Add the case notes, then build the first draft from the firm's letter library.</p>
+        <p><a class="boton" href="{{ url_for('armado.formulario', expediente_id=expediente.id) }}">Build first draft</a></p>
+        {% if not expediente.notas %}<p class="ayuda">Add at least one note with the facts of the case first.</p>{% endif %}
       {% else %}
         <p class="vacio">No draft yet.</p>
       {% endif %}
