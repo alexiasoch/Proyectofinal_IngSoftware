@@ -20,7 +20,13 @@ def test_pantallas_del_redactor(cliente):
                 "/files/1/edit", "/files/1/history"]:
         r = cliente.get(url)
         assert r.status_code == 200, url
-    assert b"Apply pending feedback" in cliente.get("/files/1/versions/1").data
+    # B-036: el borrador ya no ofrece el ciclo de retroalimentación con IA; la retroalimentación se ve en solo lectura.
+    html = cliente.get("/files/1/versions/1").get_data(as_text=True)
+    for quitado in ("Add feedback", "Pending feedback", "Apply pending feedback", "Generate revised draft",
+                    'name="source"', "/versions/1/feedback", "/files/1/revise"):
+        assert quitado not in html, quitado
+    assert "Feedback on this version" in html and "Shorter." in html
+    assert "/files/1/edit" in html  # el botón Edit se conserva
 
 
 def test_pantallas_del_supervisor(cliente):
@@ -33,6 +39,10 @@ def test_pantallas_del_supervisor(cliente):
                 "/instructions", "/activity", "/activity?type=GENERACION_IA"]:
         r = cliente.get(url)
         assert r.status_code == 200, url
+    # B-036: la versión revisada por la IA ya no muestra las instrucciones enviadas a la IA.
+    html = cliente.get("/files/1/versions/2").get_data(as_text=True)
+    assert "Revision instructions sent to the AI" not in html and "Feedback on this version" in html
+    assert "Previous" in html and "Compare" in html
     r = cliente.post("/instructions", data={"text": "New instructions."})
     assert r.status_code == 302
     cliente.post("/instructions/1/restore")
