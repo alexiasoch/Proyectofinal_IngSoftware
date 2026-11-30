@@ -24,7 +24,7 @@ El proyecto lo desarrolla un equipo de dos personas:
 | Estimación | Alexia Jazmín Soto Ochoa (`alexiasoch`) | Estimación COCOMO (modo orgánico) y revisión con tamaños reales |
 | Administrador | Alexia Jazmín Soto Ochoa (`alexiasoch`) | Gantt, repositorio, dailies y seguimiento |
 
-El repositorio es público desde el 29-nov-2026 para la evaluación; `cerecerk-eng` es colaboradora con permiso de escritura.
+El repositorio es público desde el 29-nov-2026 para la evaluación; `cerecerk-eng` es colaboradora con permiso de escritura. El [Projects board](https://github.com/users/alexiasoch/projects/1) registra los dailies, el hito de entrega y las responsabilidades por integrante.
 
 ## Entregables
 

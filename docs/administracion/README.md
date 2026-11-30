@@ -28,3 +28,7 @@ Los registros de las reuniones diarias están en [dailies/](dailies), del 21-oct
 ## Repositorio
 
 Público desde el 29-nov-2026 para la evaluación: <https://github.com/alexiasoch/Proyectofinal_IngSoftware>. Colaboradora con permiso de escritura: `cerecerk-eng`. El workflow `.github/workflows/pruebas.yml` ejecuta `pytest` en cada push y PR.
+
+## Projects board
+
+<https://github.com/users/alexiasoch/projects/1> — enlazado al repositorio. Contiene las responsabilidades por integrante (Karla: Analista y Arquitecto; Alexia: Desarrollador, Estimación y Administrador), el hito de primera entrega v0.2 (29-nov), los seis dailies (21-oct → 29-nov, marcados Done) y la fase 2 pendiente.
