@@ -4,7 +4,7 @@ Léelo al empezar cada sesión. Las reglas de trabajo están en `CLAUDE.md`; aqu
 
 ## Qué es
 
-Software (aplicación web de uso interno) para redactar y revisar Demand Letters en Lex Bellator, APLC (consumer protection, sobre todo fraude en paneles solares). El software es solo para Lex Bellator. Es el proyecto final de Ingeniería de Software de Alexia Soto Ochoa, con la colaboración de Karla Cerecer Vázquez, y se desarrolla para la firma. Se entrega como software que se instala y funciona de punta a punta; en la primera entrega el primer borrador se arma con la biblioteca de bloques de la firma, sin IA (B-033). La especificación es el SRS en `docs/SRS/` (IEEE 830 v2.0, 13 casos de uso).
+Software (aplicación web de uso interno) para redactar y revisar Demand Letters en Lex Bellator, APLC (consumer protection, sobre todo fraude en paneles solares). El software es solo para Lex Bellator. Es el proyecto final de Ingeniería de Software de un equipo de dos: Alexia Soto Ochoa (Desarrollador, Estimación, Administrador) y Karla Cerecer Vázquez (Analista, Arquitecto), y se desarrolla para la firma. Se entrega como software que se instala y funciona de punta a punta; en la primera entrega el primer borrador se arma con la biblioteca de bloques de la firma, sin IA (B-033). La especificación es el SRS en `docs/SRS/` (IEEE 830 v2.0, 13 casos de uso).
 
 Reemplaza este flujo manual: copiar notas de Clio Grow y documentos a un proyecto de Claude, revisar en Lexis+ AI, pasar la retroalimentación por ChatGPT para armar un prompt, repetir dos o tres veces y enviar a Cristal. El sistema elimina el paso por ChatGPT y guarda todo el historial (el ciclo de retroalimentación queda para después de la primera entrega).
 
@@ -17,7 +17,10 @@ Reemplaza este flujo manual: copiar notas de Clio Grow y documentos a un proyect
 
 Roles: Redactor y Supervisor. Cuentas de prueba: `drafter@lexbelladoc.test` y `supervisor@lexbelladoc.test` (la contraseña es `SEED_PASSWORD` en `src/.env`; nunca la muestres).
 
-## Estado (28 de noviembre de 2026)
+## Estado (29 de noviembre de 2026)
+
+- Entregables actualizados a la v0.2 (B-037): SRS v2.1 (alcance de primera entrega, RF005 con bloques, RF011 con B-023, CU06/07 aplazados), 99 diagramas (CU05 y CU11 regenerados, CU06/07 con nota de aplazamiento, 4 vistas generales nuevas), Gantt re-planificado con hito de entrega 29-nov, COCOMO con tamaño real (3.79 KLOC entregadas, 4.70 con pruebas, desviación +14.8%), plan de pruebas mapeado a las 45 pruebas y métricas con valores reales.
+- Repositorio público desde el 29-nov-2026 para la evaluación; `cerecerk-eng` (Karla) colaboradora con permiso de escritura.
 
 - La entrega del 29 de noviembre incluye 11 casos de uso en `src/lexbelladoc/`: CU01 iniciar sesión, CU02 crear expediente, CU03 cargar documentos y notas, CU04 listar expedientes, CU05 armar el primer borrador con la biblioteca de bloques (sin IA), CU08 editar el borrador manualmente, CU09 comparar versiones, CU10 enviar a revisión, CU11 aprobar o devolver, CU12 exportar a Word y CU13 administrar las instrucciones de redacción.
 - CU06 (registrar retroalimentación) y CU07 (borrador revisado por la IA) siguen en el código y quedan fuera de la demostración. Eliminarlos (B-031) es opcional y solo se hace después de crear la etiqueta `v0.2-completa` en `main`. No agregues tablas ni columnas sin avisar; agregar valores a las enumeraciones de `datos.py` se permite cuando un cambio lo requiere y se registra (B-033 agregó dos).
@@ -49,9 +52,9 @@ Aplazado a propósito: IA real, ciclo de retroalimentación (B-031), Arizona y T
 
 - Primero un plan sin código; después la prueba; después la implementación. Cambios pequeños y una rama por cambio (`b-027-nombre-corto`).
 - Después de cambiar código: `python -m pytest -q` y muestra el resultado.
-- Los commits empiezan con el ID de la bitácora (B-033 es el armador de bloques; B-035 agregó los reclamos de permisos y garantía; el siguiente identificador libre es **B-036**).
+- Los commits empiezan con el ID de la bitácora (B-033 es el armador de bloques; B-035 agregó los reclamos de permisos y garantía; B-037 fue la actualización de entregables a v0.2; el siguiente identificador libre es **B-038**).
 - La bitácora de cambios vive en un documento aparte de Alexia. Al terminar cada cambio, entrega un resumen: qué cambió, por qué y qué documentos habrá que actualizar (SRS, diagramas, plan de pruebas, COCOMO, Gantt).
-- No modifiques `docs/` ni `diagramas/`: se actualizan al final, a partir de la bitácora.
+- No modifiques `docs/` ni `diagramas/` durante cambios de código: se actualizan al final, a partir de la bitácora (la actualización final a v0.2 se hizo el 29-nov-2026 en B-037).
 - Datos ficticios únicamente. Nunca leas ni muestres `.env`.
 
 ## Para correr el proyecto

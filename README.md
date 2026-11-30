@@ -14,15 +14,17 @@ LexBellaDoc es una aplicación web que concentra el proceso en un solo lugar: el
 
 ## Equipo y roles
 
-El proyecto lo desarrolla una sola persona, que cubre los cinco roles:
+El proyecto lo desarrolla un equipo de dos personas:
 
 | Rol | Responsable | Responsabilidades |
 |---|---|---|
-| Analista | Alexia Jazmín Soto Ochoa | Entrevistas con la firma, SRS IEEE 830, TDCU, prueba de usabilidad |
-| Arquitecto | Alexia Jazmín Soto Ochoa | Arquitectura y diagramas UML en draw.io |
-| Desarrollador | Alexia Jazmín Soto Ochoa | Implementación por iteraciones, pruebas y despliegue |
-| Estimación | Alexia Jazmín Soto Ochoa | Estimación COCOMO (modo orgánico) |
-| Administrador | Alexia Jazmín Soto Ochoa | Gantt, repositorio, dailies y seguimiento |
+| Analista | Karla Cerecer Vázquez (`cerecerk-eng`) | Entrevistas con la firma, SRS IEEE 830, TDCU, prueba de usabilidad |
+| Arquitecto | Karla Cerecer Vázquez (`cerecerk-eng`) | Arquitectura y diagramas UML en draw.io |
+| Desarrollador | Alexia Jazmín Soto Ochoa (`alexiasoch`) | Implementación por iteraciones, pruebas y despliegue |
+| Estimación | Alexia Jazmín Soto Ochoa (`alexiasoch`) | Estimación COCOMO (modo orgánico) y revisión con tamaños reales |
+| Administrador | Alexia Jazmín Soto Ochoa (`alexiasoch`) | Gantt, repositorio, dailies y seguimiento |
+
+El repositorio es público desde el 29-nov-2026 para la evaluación; `cerecerk-eng` es colaboradora con permiso de escritura.
 
 ## Entregables
 
@@ -44,9 +46,9 @@ Cada requerimiento funcional tiene su caso de uso, su TDCU en el SRS y un archiv
 | RF002 | CU02 | Crear un expediente de demand letter | [drawio](docs/arquitectura/drawio/CU02_Crear_un_expediente_de_demand_letter.drawio) |
 | RF003 | CU03 | Cargar documentos y notas del caso | [drawio](docs/arquitectura/drawio/CU03_Cargar_documentos_y_notas_del_caso.drawio) |
 | RF004 | CU04 | Listar expedientes | [drawio](docs/arquitectura/drawio/CU04_Listar_expedientes.drawio) |
-| RF005 | CU05 | Generar el primer borrador | [drawio](docs/arquitectura/drawio/CU05_Generar_el_primer_borrador.drawio) |
-| RF006 | CU06 | Registrar retroalimentación sobre un borrador | [drawio](docs/arquitectura/drawio/CU06_Registrar_retroalimentacion_sobre_un_borrador.drawio) |
-| RF007 | CU07 | Generar un borrador revisado a partir de la retroalimentación | [drawio](docs/arquitectura/drawio/CU07_Generar_un_borrador_revisado_a_partir_de_la_retroalimentacion.drawio) |
+| RF005 | CU05 | Armar el primer borrador con la biblioteca de bloques (v0.2, sin IA, solo California) | [drawio](docs/arquitectura/drawio/CU05_Generar_el_primer_borrador.drawio) |
+| RF006 | CU06 | Registrar retroalimentación sobre un borrador (aplazado a la fase 2) | [drawio](docs/arquitectura/drawio/CU06_Registrar_retroalimentacion_sobre_un_borrador.drawio) |
+| RF007 | CU07 | Generar un borrador revisado a partir de la retroalimentación (aplazado a la fase 2) | [drawio](docs/arquitectura/drawio/CU07_Generar_un_borrador_revisado_a_partir_de_la_retroalimentacion.drawio) |
 | RF008 | CU08 | Editar un borrador manualmente | [drawio](docs/arquitectura/drawio/CU08_Editar_un_borrador_manualmente.drawio) |
 | RF009 | CU09 | Comparar versiones del borrador | [drawio](docs/arquitectura/drawio/CU09_Comparar_versiones_del_borrador.drawio) |
 | RF010 | CU10 | Enviar un borrador a revisión | [drawio](docs/arquitectura/drawio/CU10_Enviar_un_borrador_a_revision.drawio) |
@@ -56,12 +58,13 @@ Cada requerimiento funcional tiene su caso de uso, su TDCU en el SRS y un archiv
 
 ## Resumen de la estimación
 
-COCOMO básico, modo orgánico, con 3.30 KLOC estimadas:
+COCOMO básico, modo orgánico, con 3.30 KLOC estimadas inicialmente:
 
 - **Esfuerzo:** 8.41 personas-mes
 - **Duración nominal:** 5.61 meses
 - **Personal promedio:** 1.50 personas
-- **Duración con una sola desarrolladora:** unos 8.4 meses (26 de octubre de 2026 a 9 de julio de 2027, según el Gantt)
+
+**Tamaño real medido (v0.2):** 3.79 KLOC entregadas (+0.92 de pruebas = 4.70 en `src/`), desviación de tamaño +14.8% sobre la estimación. El Gantt re-planificado el 29-nov-2026 va del 26-oct-2026 al 12-mar-2027, con el hito de primera entrega v0.2 el 29-nov-2026.
 
 ## Estructura del repositorio
 
@@ -71,8 +74,8 @@ COCOMO básico, modo orgánico, con 3.30 KLOC estimadas:
 ├── docs/
 │   ├── SRS/               SRS IEEE 830 en Word
 │   ├── arquitectura/
-│   │   ├── pdf/           Los 95 diagramas en un solo PDF
-│   │   └── drawio/        14 archivos .drawio editables
+│   │   ├── pdf/           Los 99 diagramas en un solo PDF
+│   │   └── drawio/        14 archivos .drawio editables (99 páginas)
 │   ├── administracion/    Roles, Gantt y dailies
 │   ├── estimacion/        Estimación COCOMO
 │   ├── metricas/          Métricas del proyecto y de calidad
