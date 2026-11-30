@@ -1,7 +1,8 @@
-"""Módulo de redacción con IA (CU05 y CU07).
+"""Módulo de redacción con IA (fase 2, aplazada en la v0.2).
 
 Contiene la interfaz IServicioIA, dos implementaciones (Claude y simulada)
 y el constructor de solicitudes. El resto del sistema solo conoce IServicioIA.
+En la versión final el primer borrador se arma con bloques (armado.py), sin IA.
 """
 from __future__ import annotations
 
@@ -369,7 +370,7 @@ def generar_primer_borrador(expediente, usuario, servicio: IServicioIA | None = 
 
 
 def generar_borrador_revisado(expediente, usuario, servicio: IServicioIA | None = None) -> VersionBorrador:
-    """CU07: aplica la retroalimentación pendiente de la versión actual y crea una versión nueva."""
+    """Fase 2 (aplazada): aplica la retroalimentación pendiente de la versión actual y crea una versión nueva."""
     base = expediente.version_actual()
     if base is None:
         raise ErrorServicioIA("Generate the first draft before revising it.")

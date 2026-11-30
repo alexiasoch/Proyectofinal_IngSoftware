@@ -1,9 +1,9 @@
 """B-033: flujo completo de la entrega con un caso ficticio de California (DEMO-001-Sandoval).
 
 Importar los casos de demostración → Build first draft (instalador) → reemplazar los marcadores
-[MISSING] con la edición manual (CU08) → enviar a revisión (CU10) → el Supervisor no puede aprobar
-mientras quede un marcador (B-023) → devolver, completar y reenviar → aprobar (CU11) → exportar a
-Word (CU12) sin marcadores ni notas para la redactora. Usa la base de datos en memoria de conftest.
+[MISSING] con la edición manual (CU06) → enviar a revisión (CU08) → el Supervisor no puede aprobar
+mientras quede un marcador (B-023) → devolver, completar y reenviar → aprobar (CU09) → exportar a
+Word (CU10) sin marcadores ni notas para la redactora. Usa la base de datos en memoria de conftest.
 """
 import io
 import re
@@ -71,7 +71,7 @@ def test_flujo_completo_con_caso_ficticio_de_california(cliente, app):
     faltan = contar_placeholders(texto_v1)["MISSING"]
     assert faltan > 1
 
-    # CU08: reemplazar todos los [MISSING] menos uno; queda como versión 2.
+    # CU06: reemplazar todos los [MISSING] menos uno; queda como versión 2.
     r = cliente.post(f"/files/{eid}/edit", data={"text": _completar(texto_v1, dejar=1)})
     assert r.status_code == 302
     with app.app_context():
@@ -81,7 +81,7 @@ def test_flujo_completo_con_caso_ficticio_de_california(cliente, app):
         assert _expediente(eid).versiones[0].texto == texto_v1  # la versión 1 no cambia (RNF005)
         texto_v2 = v2.texto
 
-    # CU10: enviar a revisión.
+    # CU08: enviar a revisión.
     cliente.post(f"/files/{eid}/submit", data={"note": "One marker left on purpose."})
     with app.app_context():
         assert _expediente(eid).estado == EstadoExpediente.IN_REVIEW
@@ -111,7 +111,7 @@ def test_flujo_completo_con_caso_ficticio_de_california(cliente, app):
     cliente.post(f"/files/{eid}/submit", data={"note": ""})
     salir(cliente)
 
-    # CU11: sin marcadores, el Supervisor aprueba.
+    # CU09: sin marcadores, el Supervisor aprueba.
     entrar(cliente, "supervisor@test.test")
     assert 'value="approve" disabled' not in cliente.get("/reviews/2").get_data(as_text=True)
     assert cliente.post("/reviews/2/decide", data={"decision": "approve", "comments": ""}).status_code == 302
@@ -119,7 +119,7 @@ def test_flujo_completo_con_caso_ficticio_de_california(cliente, app):
         assert _expediente(eid).estado == EstadoExpediente.APPROVED
         assert _expediente(eid).version_aprobada().numero == 3
 
-    # CU12: el .docx no contiene marcadores ni las notas para la redactora.
+    # CU10: el .docx no contiene marcadores ni las notas para la redactora.
     r = cliente.get(f"/files/{eid}/export")
     assert r.status_code == 200 and r.headers["Content-Disposition"].endswith(".docx")
     documento = Document(io.BytesIO(r.data))

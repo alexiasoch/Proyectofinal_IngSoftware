@@ -1,4 +1,4 @@
-"""Módulo de revisión y aprobación (CU10 y CU11)."""
+"""Módulo de revisión y aprobación (CU08 y CU09)."""
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
@@ -50,7 +50,7 @@ def _pantalla_revision(revision, codigo=200, **extra):
 @login_required
 @rol_requerido(Rol.REDACTOR)
 def enviar(expediente_id):
-    """CU10: enviar la versión actual al supervisor y bloquear nuevas versiones."""
+    """CU08: enviar la versión actual al supervisor y bloquear nuevas versiones."""
     expediente = obtener_expediente(expediente_id)
     version = expediente.version_actual()
     if version is None:
@@ -103,7 +103,7 @@ def revisar(revision_id):
 @login_required
 @rol_requerido(Rol.SUPERVISOR)
 def decidir(revision_id):
-    """CU11: aprobar o devolver con comentarios obligatorios (que se guardan como retroalimentación)."""
+    """CU09: aprobar o devolver con comentarios obligatorios (que se guardan como retroalimentación)."""
     revision = _obtener_revision(revision_id)
     expediente = revision.expediente
     decision = request.form.get("decision")

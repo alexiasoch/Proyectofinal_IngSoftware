@@ -1,4 +1,4 @@
-"""Módulo de versiones: retroalimentación, borrador revisado, edición manual y comparación (CU06–CU09)."""
+"""Módulo de versiones: edición manual y comparación (CU06–CU07); retroalimentación y borrador revisado conservados para la fase 2."""
 import re
 from difflib import SequenceMatcher
 
@@ -44,7 +44,7 @@ def ver(expediente_id, numero):
 @login_required
 @rol_requerido(Rol.REDACTOR)
 def registrar_retroalimentacion(expediente_id, numero):
-    """CU06 (y CU07 si se elige generar de inmediato)."""
+    """Fase 2 (aplazada): registrar retroalimentación (y generar el revisado de inmediato)."""
     expediente = obtener_expediente(expediente_id)
     version = obtener_version(expediente, numero)
     if version is not expediente.version_actual() or not expediente.admite_nuevas_versiones():
@@ -75,7 +75,7 @@ def registrar_retroalimentacion(expediente_id, numero):
 @login_required
 @rol_requerido(Rol.REDACTOR)
 def generar_revisado(expediente_id):
-    """CU07: generar un borrador revisado con la retroalimentación pendiente."""
+    """Fase 2 (aplazada): generar un borrador revisado con la retroalimentación pendiente."""
     expediente = obtener_expediente(expediente_id)
     actual = expediente.version_actual()
     return _generar_revision(expediente, numero_si_falla=actual.numero if actual else None)
@@ -103,7 +103,7 @@ def _generar_revision(expediente, numero_si_falla, guardar_retro_si_falla=False)
 @login_required
 @rol_requerido(Rol.REDACTOR)
 def editar(expediente_id):
-    """CU08: editar manualmente; se guarda como versión nueva."""
+    """CU06: editar manualmente; se guarda como versión nueva."""
     expediente = obtener_expediente(expediente_id)
     actual = expediente.version_actual()
     if actual is None:
@@ -161,7 +161,7 @@ def comparar_textos(anterior: str, nuevo: str):
 @bp.route("/files/<int:expediente_id>/history")
 @login_required
 def historial(expediente_id):
-    """CU09: historial de versiones y comparación entre dos versiones."""
+    """CU07: historial de versiones y comparación entre dos versiones."""
     expediente = obtener_expediente(expediente_id)
     versiones = expediente.versiones
     segmentos, a, b = None, None, None

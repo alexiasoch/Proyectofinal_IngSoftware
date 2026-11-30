@@ -43,7 +43,7 @@ _PLACEHOLDER = re.compile(r"\[\s*(VERIFY ON LEXIS|MISSING)", re.IGNORECASE)
 
 
 def contar_placeholders(texto: str) -> dict[str, int]:
-    """Cuenta los placeholders sin resolver en el cuerpo de la carta (B-023, CU11).
+    """Cuenta los placeholders sin resolver en el cuerpo de la carta (B-023, CU09).
 
     Solo revisa la carta: las notas para el redactor mencionan los placeholders
     a propósito y no se exportan. No distingue mayúsculas de minúsculas.

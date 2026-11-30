@@ -126,7 +126,7 @@ def test_limite_de_tamano_de_la_solicitud(app):
             generar_primer_borrador(e, Usuario.query.first())
 
 
-# ---- CU09 y CU12
+# ---- CU07 y CU10
 def test_comparacion_por_palabras():
     segmentos = comparar_textos("Pay within 30 days.", "Pay within 15 days.")
     assert ("quitado", "30") in segmentos and ("agregado", "15") in segmentos

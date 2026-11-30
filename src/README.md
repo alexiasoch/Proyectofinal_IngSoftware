@@ -1,6 +1,6 @@
 # Código fuente — LexBellaDoc v0.2
 
-Primera entrega (29-nov-2026): 11 casos de uso operativos (CU01–CU05, CU08–CU13). El primer borrador se arma con la **biblioteca de bloques de la firma, sin IA** (B-033), solo California; CU06 y CU07 (ciclo de retroalimentación con IA) se conservan en el código para la fase 2, con su pantalla oculta en la demostración (B-036).
+Primera entrega (29-nov-2026): 11 casos de uso operativos (CU01–CU11). El primer borrador se arma con la **biblioteca de bloques de la firma, sin IA** (B-033), solo California; el ciclo de retroalimentación con IA se conserva en el código para la fase 2, con su pantalla oculta en la demostración (B-036).
 
 ## Estructura real (alineada con el diagrama de componentes)
 
@@ -14,14 +14,14 @@ src/
 │   ├── armado.py              CU05 (v0.2): formulario Build first draft, confirma_ca, reclamos
 │   ├── bloques_carta.py       CU05 (v0.2): biblioteca de bloques (instalador/financiera), [MISSING]/[VERIFY ON LEXIS]
 │   ├── formato_carta.py       Marcado ligero, notas para la redactora, contar_placeholders (B-023)
-│   ├── versiones.py           CU08, CU09: edición manual, historial y comparación
-│   ├── revision.py            CU10, CU11: envío, pendientes, decidir con bloqueo B-023
-│   ├── exportacion.py         CU12: DOCX con membrete de la firma
-│   ├── instrucciones.py       CU13: instrucciones y cartas de ejemplo
+│   ├── versiones.py           CU06, CU07: edición manual, historial y comparación
+│   ├── revision.py            CU08, CU09: envío, pendientes, decidir con bloqueo B-023
+│   ├── exportacion.py         CU10: DOCX con membrete de la firma
+│   ├── instrucciones.py       CU11: instrucciones y cartas de ejemplo
 │   ├── bitacora.py            RNF005: eventos de solo inserción
 │   ├── estados.py             Ciclo de vida del expediente (Apéndice B del SRS)
 │   ├── datos.py               Modelos SQLAlchemy; enums (OrigenVersion.ARMADO_PLANTILLA, TipoEvento.ARMADO_BORRADOR)
-│   ├── redaccion_ia.py        IServicioIA + Claude + simulado: conservado SIN USO para la fase 2 (CU05/CU07 con IA)
+│   ├── redaccion_ia.py        IServicioIA + Claude + simulado: conservado SIN USO para la fase 2 (armado con IA y borrador revisado)
 │   ├── config.py / datos_prueba.py
 │   ├── plantillas/membrete_lex_bellator.docx
 │   ├── templates/             Interfaz Jinja (incluye armado/formulario.html y revision/revisar.html)
@@ -30,11 +30,11 @@ src/
 └── tests/                     45 pruebas automáticas (pytest)
 ```
 
-## Reglas de revisión (CU11)
+## Reglas de revisión (CU09)
 
 - **Bloqueo por placeholders (B-023):** el Supervisor no puede aprobar una carta si la versión enviada conserva algún placeholder `[VERIFY ON LEXIS` o `[MISSING` (sin distinguir mayúsculas). Solo se revisa el texto de la carta; la sección `=== NOTES FOR THE DRAFTER ===` se ignora.
 - La pantalla de revisión muestra cuántos placeholders quedan y deshabilita **Approve**. El servidor también rechaza la aprobación (HTTP 400) con un mensaje que indica cuántos faltan.
-- **Return to drafter** sigue disponible: el redactor resuelve los placeholders, edita la carta (CU08) y envía una versión nueva (CU10).
+- **Return to drafter** sigue disponible: el redactor resuelve los placeholders, edita la carta (CU06) y envía una versión nueva (CU08).
 
 ## Armado del primer borrador (CU05, v0.2)
 

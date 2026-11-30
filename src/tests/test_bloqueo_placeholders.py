@@ -1,4 +1,4 @@
-"""B-023 (CU11): no se aprueba una carta con placeholders [VERIFY ON LEXIS] o [MISSING] sin resolver."""
+"""B-023 (CU09): no se aprueba una carta con placeholders [VERIFY ON LEXIS] o [MISSING] sin resolver."""
 from lexbelladoc import estados
 from lexbelladoc.datos import (
     EstadoExpediente,

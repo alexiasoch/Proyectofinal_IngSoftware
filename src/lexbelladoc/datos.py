@@ -229,7 +229,7 @@ class VersionBorrador(db.Model):
     fecha = db.Column(db.DateTime, nullable=False, default=ahora)
     modelo_ia = db.Column(db.String(100))
     instrucciones_id = db.Column(db.Integer, db.ForeignKey("instrucciones_redaccion.id"))
-    # Retroalimentación que originó esta versión (CU07). use_alter resuelve la
+    # Retroalimentación que originó esta versión (fase 2). use_alter resuelve la
     # referencia circular con la tabla retroalimentacion al crear el esquema.
     retroalimentacion_origen_id = db.Column(
         db.Integer, db.ForeignKey("retroalimentacion.id", use_alter=True, name="fk_version_retro")

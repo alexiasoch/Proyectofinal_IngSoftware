@@ -6,9 +6,9 @@ pueda saltarse la aprobación del supervisor.
 from .datos import EstadoExpediente as E
 
 TRANSICIONES = {
-    "enviar_a_revision": ({E.DRAFTING, E.RETURNED}, E.IN_REVIEW),  # CU10
-    "aprobar": ({E.IN_REVIEW}, E.APPROVED),  # CU11
-    "devolver": ({E.IN_REVIEW}, E.RETURNED),  # CU11
+    "enviar_a_revision": ({E.DRAFTING, E.RETURNED}, E.IN_REVIEW),  # CU08
+    "aprobar": ({E.IN_REVIEW}, E.APPROVED),  # CU09
+    "devolver": ({E.IN_REVIEW}, E.RETURNED),  # CU09
     "reabrir": ({E.APPROVED}, E.DRAFTING),  # Apéndice B
 }
 

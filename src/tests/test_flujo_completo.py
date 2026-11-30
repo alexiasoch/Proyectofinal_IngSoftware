@@ -47,7 +47,7 @@ def test_ciclo_completo(cliente, app):
         assert v1.numero == 1 and v1.origen == OrigenVersion.GENERACION_IA
         assert "María López" in v1.texto and v1.modelo_ia == "simulated"
 
-    # CU06 + CU07: retroalimentación de Lexis+ AI y borrador revisado en dos acciones (RNF002)
+    # Fase 2: retroalimentación de Lexis+ AI y borrador revisado en dos acciones (RNF002)
     r = cliente.post("/files/1/versions/1/feedback", data={
         "source": "LEXIS_AI", "text": "State the deadline explicitly.", "action": "generate",
     })
@@ -59,18 +59,18 @@ def test_ciclo_completo(cliente, app):
         assert "State the deadline explicitly." in v2.instrucciones_revision
         assert all(r.aplicada for r in _expediente().versiones[0].retroalimentaciones)
 
-    # CU08: edición manual crea la versión 3 sin tocar la 2
+    # CU06: edición manual crea la versión 3 sin tocar la 2
     texto_v2 = v2.texto
     cliente.post("/files/1/edit", data={"text": "Edited letter.\n\nSecond paragraph."})
     with app.app_context():
         assert _expediente().version_actual().numero == 3
         assert _expediente().versiones[1].texto == texto_v2
 
-    # CU09: comparación
+    # CU07: comparación
     r = cliente.get("/files/1/history?a=1&b=3")
     assert r.status_code == 200 and b"<ins>" in r.data
 
-    # CU10: enviar a revisión bloquea nuevas versiones
+    # CU08: enviar a revisión bloquea nuevas versiones
     cliente.post("/files/1/submit", data={"note": "Please check the deadline."})
     with app.app_context():
         assert _expediente().estado == EstadoExpediente.IN_REVIEW
@@ -78,12 +78,12 @@ def test_ciclo_completo(cliente, app):
     with app.app_context():
         assert _expediente().version_actual().numero == 3
 
-    # CU12 antes de aprobar: no exporta
+    # CU10 antes de aprobar: no exporta
     r = cliente.get("/files/1/export")
     assert r.status_code == 302
     salir(cliente)
 
-    # CU11: devolver exige comentarios; los comentarios se guardan como retroalimentación
+    # CU09: devolver exige comentarios; los comentarios se guardan como retroalimentación
     entrar(cliente, "supervisor@test.test")
     assert cliente.post("/reviews/1/decide", data={"decision": "return", "comments": ""}).status_code == 400
     cliente.post("/reviews/1/decide", data={"decision": "return", "comments": "Soften the second paragraph."})
@@ -93,7 +93,7 @@ def test_ciclo_completo(cliente, app):
         assert retro.origen == OrigenRetro.SUPERVISOR and not retro.aplicada
     salir(cliente)
 
-    # El redactor aplica los comentarios (CU07) y vuelve a enviar
+    # El redactor aplica los comentarios (fase 2) y vuelve a enviar
     entrar(cliente, "drafter@test.test")
     cliente.post("/files/1/revise")
     with app.app_context():
@@ -107,7 +107,7 @@ def test_ciclo_completo(cliente, app):
         assert _expediente().estado == EstadoExpediente.APPROVED
         assert _expediente().version_aprobada().numero == 4
 
-    # CU12: exportar en DOCX con el nombre estándar
+    # CU10: exportar en DOCX con el nombre estándar
     r = cliente.get("/files/1/export")
     assert r.status_code == 200
     disposicion = r.headers["Content-Disposition"]

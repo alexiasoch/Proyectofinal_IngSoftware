@@ -1,7 +1,7 @@
 # LexBellaDoc — versión 0.2 (primera entrega, 29-nov-2026)
 
 Sistema web de redacción y revisión de Demand Letters para Lex Bellator, APLC (y Carbon Law Group como cliente del proyecto).
-En esta entrega el primer borrador se arma con la **biblioteca de bloques de la firma, sin IA** (B-033), solo California. El ciclo de retroalimentación con IA (CU06–CU07) queda para la fase 2; su código se conserva con el servicio simulado.
+En esta entrega el primer borrador se arma con la **biblioteca de bloques de la firma, sin IA** (B-033), solo California. El ciclo de retroalimentación con IA queda para la fase 2; su código se conserva con el servicio simulado.
 
 > Los textos que arma el sistema son propuestas: el contenido jurídico, las citas y la decisión de enviar cada carta son responsabilidad de los abogados de la firma.
 
@@ -43,9 +43,9 @@ python -m pytest -q               # 45 passed
 
 1. El Redactor crea un expediente (CU02) y carga documentos y notas (CU03), o usa un caso ficticio importado.
 2. **Build first draft** (CU05): elige destinataria (instalador o financiera), ajusta los reclamos premarcados, completa los campos del caso y **confirma que la propiedad está en California**. El sistema arma la carta con los bloques de la firma; lo que falta queda `[MISSING: …]` y lo dudoso `[VERIFY ON LEXIS …]`.
-3. El Redactor completa los marcadores con **Edit** (CU08) y envía a revisión (CU10).
-4. El Supervisor revisa (CU11): si quedan placeholders, **Approve está deshabilitado y el servidor lo rechaza (B-023)**; puede devolver con comentarios. Sin placeholders, aprueba.
-5. La carta aprobada se exporta a Word con el membrete de la firma (CU12).
+3. El Redactor completa los marcadores con **Edit** (CU06) y envía a revisión (CU08).
+4. El Supervisor revisa (CU09): si quedan placeholders, **Approve está deshabilitado y el servidor lo rechaza (B-023)**; puede devolver con comentarios. Sin placeholders, aprueba.
+5. La carta aprobada se exporta a Word con el membrete de la firma (CU10).
 
 ## IA simulada y API de Claude (fase 2, conservada sin uso en la entrega)
 
@@ -101,7 +101,7 @@ PostgreSQL y almacenamiento persistente (abajo).
 - **Servidor:** Gunicorn detrás de HTTPS; `--timeout` acorde al tiempo de generación de la fase 2.
 - **Archivos:** almacenamiento cifrado en lugar de la carpeta `instance/archivos`.
 - **Seguridad:** límite de intentos de inicio de sesión y, de preferencia, inicio de sesión con Google Workspace y MFA.
-- **Fase 2:** ciclo de retroalimentación (CU06–CU07), más reclamos (crédito fiscal, dealer fee, gravamen inexigible) y estados (Arizona, Texas).
+- **Fase 2:** ciclo de retroalimentación, más reclamos (crédito fiscal, dealer fee, gravamen inexigible) y estados (Arizona, Texas).
 - **Prueba de usabilidad** con la firma (RNF002) y apertura de cartas exportadas en Word (RNF006).
 
 ## Datos de clientes

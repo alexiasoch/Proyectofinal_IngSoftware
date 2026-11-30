@@ -1,4 +1,4 @@
-"""Módulo de exportación DOCX (CU12, RNF006).
+"""Módulo de exportación DOCX (CU10, RNF006).
 
 La carta se escribe sobre una plantilla con el membrete de la firma. El formato
 reproduce el de las cartas reales de Lex Bellator: Gotham 11, cuerpo justificado,
@@ -174,7 +174,7 @@ def crear_plantilla(carta_docx: str, destino: str) -> list[str]:
 @bp.route("/files/<int:expediente_id>/export")
 @login_required
 def exportar(expediente_id):
-    """CU12: solo una versión aprobada puede descargarse."""
+    """CU10: solo una versión aprobada puede descargarse."""
     expediente = obtener_expediente(expediente_id)
     version = expediente.version_aprobada()
     if version is None:

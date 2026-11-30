@@ -1,4 +1,4 @@
-"""Módulo de instrucciones (CU13): instrucciones de redacción versionadas y cartas de ejemplo."""
+"""Módulo de instrucciones (CU11): instrucciones de redacción versionadas y cartas de ejemplo."""
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
