@@ -1,0 +1,27 @@
+# Blueprint de Render para LexBellaDoc (demo pública de la v0.2).
+# El disco del plan free es efímero: por eso el arranque recrea la BD,
+# las cuentas de prueba y los casos ficticios en cada despliegue/reinicio.
+services:
+  - type: web
+    name: lexbelladoc
+    runtime: python
+    plan: free
+    buildCommand: pip install -r src/requirements.txt
+    startCommand: >
+      cd src &&
+      python -m flask --app lexbelladoc init-db &&
+      python -m flask --app lexbelladoc seed &&
+      python -m datos_demo.importar_casos &&
+      gunicorn --bind 0.0.0.0:$PORT --workers 1 --timeout 150 "lexbelladoc:create_app()"
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: IA_PROVEEDOR
+        value: simulado
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SEED_PASSWORD
+        sync: false

@@ -26,6 +26,8 @@ El proyecto lo desarrolla un equipo de dos personas:
 
 El repositorio es público desde el 29-nov-2026 para la evaluación; `cerecerk-eng` es colaboradora con permiso de escritura. El [Projects board](https://github.com/users/alexiasoch/projects/1) registra los dailies, el hito de entrega y las responsabilidades por integrante.
 
+**Demo pública:** `render.yaml` despliega la app en Render (New → Blueprint → conectar este repo; ver `src/INSTALACION.md`). En local: `python -m flask --app lexbelladoc run --debug --port 5001` desde `src/`.
+
 ## Entregables
 
 | # | Entregable | Ubicación |

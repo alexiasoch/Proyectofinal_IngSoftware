@@ -79,6 +79,21 @@ python -m flask --app lexbelladoc create-template carta_de_la_firma.docx plantil
 
 Abre el resultado en Word para confirmar que no quedó información de clientes y pon su ruta en `PLANTILLA_CARTA`.
 
+## Despliegue público (Render, demo de la entrega)
+
+El repo incluye `render.yaml` (blueprint). En render.com: **New → Blueprint**, conecta
+`alexiasoch/Proyectofinal_IngSoftware` y Render crea el servicio `lexbelladoc`. Al aplicar,
+pide el valor de `SEED_PASSWORD` (no se guarda en el repo); elige una contraseña de demo y
+compártela con quien evalúe. `SECRET_KEY` se genera sola.
+
+El arranque ejecuta `init-db`, `seed` y el importador de casos ficticios en cada despliegue
+(el disco del plan free es efímero), y sirve la app con Gunicorn detrás del HTTPS de Render.
+Cuentas: `drafter@lexbelladoc.test` y `supervisor@lexbelladoc.test` con ese `SEED_PASSWORD`.
+
+Notas del plan free: el servicio se duerme tras ~15 min sin uso (la primera apertura tarda
+~1 min) y los archivos subidos no persisten entre reinicios; para producción real usa
+PostgreSQL y almacenamiento persistente (abajo).
+
 ## Pendiente antes de producción
 
 - **Base de datos:** PostgreSQL con TLS (`DATABASE_URL`) y migraciones con Flask-Migrate en lugar de `init-db`.
