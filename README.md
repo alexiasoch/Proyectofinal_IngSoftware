@@ -2,7 +2,7 @@
 
 Proyecto final de **Ingeniería de Software**.
 **Cliente real:** Carbon Law Group y Lex Bellator (firma de abogados).
-**Desarrolladora:** Alexia Jazmín Soto Ochoa.
+**Desarrolladora:** Alexia Jazmín Soto Ochoa y Karla María Cerecer Vázquez
 
 ## Problema
 
