@@ -49,14 +49,14 @@ Cada requerimiento funcional tiene su caso de uso, su TDCU en el SRS y un archiv
 | RF003 | CU03 | Cargar documentos y notas del caso | [drawio](docs/arquitectura/drawio/CU03_Cargar_documentos_y_notas_del_caso.drawio) |
 | RF004 | CU04 | Listar expedientes | [drawio](docs/arquitectura/drawio/CU04_Listar_expedientes.drawio) |
 | RF005 | CU05 | Armar el primer borrador con la biblioteca de bloques (v0.2, sin IA, solo California) | [drawio](docs/arquitectura/drawio/CU05_Generar_el_primer_borrador.drawio) |
-| RF006 | CU06 | Registrar retroalimentación sobre un borrador (aplazado a la fase 2) | [drawio](docs/arquitectura/drawio/CU06_Registrar_retroalimentacion_sobre_un_borrador.drawio) |
-| RF007 | CU07 | Generar un borrador revisado a partir de la retroalimentación (aplazado a la fase 2) | [drawio](docs/arquitectura/drawio/CU07_Generar_un_borrador_revisado_a_partir_de_la_retroalimentacion.drawio) |
-| RF008 | CU08 | Editar un borrador manualmente | [drawio](docs/arquitectura/drawio/CU08_Editar_un_borrador_manualmente.drawio) |
-| RF009 | CU09 | Comparar versiones del borrador | [drawio](docs/arquitectura/drawio/CU09_Comparar_versiones_del_borrador.drawio) |
-| RF010 | CU10 | Enviar un borrador a revisión | [drawio](docs/arquitectura/drawio/CU10_Enviar_un_borrador_a_revision.drawio) |
-| RF011 | CU11 | Aprobar o devolver un borrador | [drawio](docs/arquitectura/drawio/CU11_Aprobar_o_devolver_un_borrador.drawio) |
-| RF012 | CU12 | Exportar la carta aprobada en DOCX | [drawio](docs/arquitectura/drawio/CU12_Exportar_la_carta_aprobada_en_DOCX.drawio) |
-| RF013 | CU13 | Administrar las instrucciones de redacción | [drawio](docs/arquitectura/drawio/CU13_Administrar_las_instrucciones_de_redaccion.drawio) |
+| RF006 | CU06 | Editar un borrador manualmente | [drawio](docs/arquitectura/drawio/CU06_Editar_un_borrador_manualmente.drawio) |
+| RF007 | CU07 | Comparar versiones del borrador | [drawio](docs/arquitectura/drawio/CU07_Comparar_versiones_del_borrador.drawio) |
+| RF008 | CU08 | Enviar un borrador a revisión | [drawio](docs/arquitectura/drawio/CU08_Enviar_un_borrador_a_revision.drawio) |
+| RF009 | CU09 | Aprobar o devolver un borrador (bloqueo de placeholders, B-023) | [drawio](docs/arquitectura/drawio/CU09_Aprobar_o_devolver_un_borrador.drawio) |
+| RF010 | CU10 | Exportar la carta aprobada en DOCX | [drawio](docs/arquitectura/drawio/CU10_Exportar_la_carta_aprobada_en_DOCX.drawio) |
+| RF011 | CU11 | Administrar las instrucciones de redacción | [drawio](docs/arquitectura/drawio/CU11_Administrar_las_instrucciones_de_redaccion.drawio) |
+
+El ciclo de retroalimentación con IA de versiones anteriores no forma parte de esta versión; sus diagramas se conservan como material de fase 2 ([FASE2_Registrar_retroalimentacion](docs/arquitectura/drawio/FASE2_Registrar_retroalimentacion.drawio), [FASE2_Generar_borrador_revisado](docs/arquitectura/drawio/FASE2_Generar_borrador_revisado.drawio)).
 
 ## Resumen de la estimación
 

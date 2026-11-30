@@ -18,6 +18,6 @@
 | Avance del plan | Actividades completadas / actividades totales | Gantt | 9 / 15 = 60% (más 2 en curso: hito de entrega y actualización de entregables). |
 | Desviación de tamaño | (KLOC reales entregadas − KLOC estimadas) / KLOC estimadas | COCOMO y conteo de src/ | (3.79 − 3.30) / 3.30 = **+14.8%**. |
 | Desviación de esfuerzo | (Esfuerzo real − esfuerzo estimado) / esfuerzo estimado | Estimación COCOMO y dailies | No medible aún: sin bitácora de horas. |
-| Casos de uso implementados | CU terminados y probados / 13 | Plan de pruebas | 11 / 13 entregados y probados; CU06 y CU07 aplazados a la fase 2 (código conservado con IA simulada). |
+| Casos de uso implementados | CU terminados y probados / 11 | Plan de pruebas | 11 / 11 de la versión final (CU01–CU11); el ciclo con IA de versiones anteriores queda como fase 2 (código conservado con IA simulada). |
 | Defectos por iteración | Número de defectos encontrados en pruebas por iteración | Plan de pruebas | Sin registro formal de defectos; la suite de 45 pruebas pasa completa (45 passed, 29-nov-2026). |
-| Trazabilidad de requerimientos | RF con caso de uso, diagramas y prueba / 11 | SRS v3.0 (sección 3.5) | 11 / 11 RF de la versión final con CU, TDCU, diagramas y prueba automática. |
+| Trazabilidad de requerimientos | RF con caso de uso, diagramas y prueba / 11 | SRS v3.1 (sección 3.5) | 11 / 11 RF de la versión final con CU, TDCU, diagramas y prueba automática. |

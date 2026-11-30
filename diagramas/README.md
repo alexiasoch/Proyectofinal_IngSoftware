@@ -17,8 +17,10 @@ Las vistas generales de secuencia, comunicación, estados y actividades salen de
 
 ## Una carpeta por tipo, un PNG por caso de uso
 
-`secuencia/`, `comunicacion/`, `clases/`, `estados/`, `actividades/`, `componentes/`, `despliegue/`, cada una con `CU01_…png` a `CU13_…png` (91 PNG).
+`secuencia/`, `comunicacion/`, `clases/`, `estados/`, `actividades/`, `componentes/`, `despliegue/`, cada una con `CU01_…png` a `CU11_…png` (77 PNG, numeración vigente CU01–CU11).
 
-Actualizados a la v0.2: `CU05_*` (armado con bloques, sin IA), `CU11_*` (bloqueo por placeholders, B-023) y `CU06_*`/`CU07_*` (nota de aplazamiento a la fase 2, B-036).
+Actualizados a la v0.2: `CU05_*` (armado con bloques, sin IA) y `CU09_*` (bloqueo por placeholders, B-023).
+
+`fase2/`: 14 PNG del ciclo de retroalimentación con IA aplazado (`retro_*` y `revisado_*`, nota B-036).
 
 Para editar un diagrama, use el archivo `.drawio`; los PNG son solo para consulta.
