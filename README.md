@@ -32,7 +32,7 @@ El repositorio es público desde el 29-nov-2026 para la evaluación; `cerecerk-e
 
 | # | Entregable | Ubicación |
 |---|---|---|
-| 1 | Especificación de requerimientos de software (IEEE 830): 13 RF y 6 RNF | [docs/SRS](docs/SRS) |
+| 1 | Especificación de requerimientos de software (IEEE 830) v3.0: 11 RF y 6 RNF de la versión final, TDCU con diagramas, mockups de la interfaz y sección de cómo se construyó | [docs/SRS](docs/SRS) |
 | 2 | Arquitectura: tabla de RF, TDCU (una por RF), casos de uso, secuencia, comunicación, clases, estados, actividades, nodos y componentes | [docs/arquitectura](docs/arquitectura), [diagramas](diagramas) |
 | 3 | Gestión de proyecto (Gantt) | [docs/administracion](docs/administracion) |
 | 4 | Estimación (COCOMO orgánico) | [docs/estimacion](docs/estimacion) |

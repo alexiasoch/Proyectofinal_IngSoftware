@@ -4,7 +4,7 @@
 
 | Integrante | Roles | Responsabilidades | Entregables |
 |---|---|---|---|
-| Karla Cerecer Vázquez (`cerecerk-eng`) | Analista, Arquitecto | Entrevistas con la firma, SRS IEEE 830, TDCU, diagramas UML en draw.io, prueba de usabilidad | SRS v2.1, 99 diagramas, plan de pruebas (parte funcional) |
+| Karla Cerecer Vázquez (`cerecerk-eng`) | Analista, Arquitecto | Entrevistas con la firma, SRS IEEE 830, TDCU, diagramas UML en draw.io, prueba de usabilidad | SRS v3.0, 99 diagramas, plan de pruebas (parte funcional) |
 | Alexia Jazmín Soto Ochoa (`alexiasoch`) | Desarrollador, Estimación, Administrador | Implementación por iteraciones (v0.1, v0.2, fase 2), pruebas automáticas, COCOMO, Gantt, repositorio, dailies y despliegue | src/, estimación, Gantt, dailies, CI |
 
 El detalle por rol está en la hoja **Roles** de `Gantt_LexBellaDoc.xlsx`.

@@ -20,4 +20,4 @@
 | Desviación de esfuerzo | (Esfuerzo real − esfuerzo estimado) / esfuerzo estimado | Estimación COCOMO y dailies | No medible aún: sin bitácora de horas. |
 | Casos de uso implementados | CU terminados y probados / 13 | Plan de pruebas | 11 / 13 entregados y probados; CU06 y CU07 aplazados a la fase 2 (código conservado con IA simulada). |
 | Defectos por iteración | Número de defectos encontrados en pruebas por iteración | Plan de pruebas | Sin registro formal de defectos; la suite de 45 pruebas pasa completa (45 passed, 29-nov-2026). |
-| Trazabilidad de requerimientos | RF con caso de uso, diagramas y prueba / 13 | SRS (sección 3.4) | 13 / 13 RF con CU, TDCU y diagramas; 11 con prueba automática de la entrega y 2 con pruebas de fase 2 (IA simulada). |
+| Trazabilidad de requerimientos | RF con caso de uso, diagramas y prueba / 11 | SRS v3.0 (sección 3.5) | 11 / 11 RF de la versión final con CU, TDCU, diagramas y prueba automática. |
